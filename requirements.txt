@@ -1,0 +1,18 @@
+torch
+transformers
+sentence-transformers
+datasets
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+pyyaml
+tqdm
+inspect-ai
+huggingface-hub
+ollama
+
+# Development tools
+pytest
+ruff
