@@ -80,6 +80,39 @@ specify boundary cases before the main labelling exercise.
 
 The pipeline moves from **chunk-level detection signals to a page-level curation decision**. Classifier outputs are not treated as final document labels.
 
+### Data lineage across processing runs
+
+`ingestion_run_id` identifies an acquisition/persistence execution, while
+`document_id` identifies the logical source document. Rechunking preserves the
+original ingestion ID and creates a new `chunking_run_id`. Each chunk carries
+both run IDs; a chunking manifest records the complete input-document set,
+associated ingestion runs, effective tokenizer/configuration, output, counts,
+and run status. Ingestion manifests remain authoritative for source acquisition.
+
+```mermaid
+flowchart LR
+    S[FineWeb source records] --> I[Ingestion run<br/>ingestion_run_id]
+    I --> D1[Document A<br/>document_id]
+    I --> D2[Document B<br/>document_id]
+    D1 --> C1[Chunking run 1<br/>chunking_run_id]
+    D2 --> C1
+    D1 --> C2[Chunking run 2<br/>new chunking_run_id]
+    C1 --> X1[Chunks<br/>chunk_id + both run IDs]
+    C2 --> X2[Chunks<br/>chunk_id + both run IDs]
+    I -.-> IM[Ingestion manifest]
+    C1 -.-> CM1[Chunking manifest]
+    C2 -.-> CM2[Chunking manifest]
+```
+
+Each newly written chunk row includes the lineage keys, for example:
+
+```text
+document_id=<logical document>
+ingestion_run_id=<original source-ingestion execution>
+chunking_run_id=<this chunking execution>
+chunk_id=SHA256(document_id, chunking_run_id, chunk_index)
+```
+
 ```mermaid
 flowchart TD
     A["FineWeb sample-10BT<br/>stream + fixed-seed sample"] --> B["Normalize documents<br/>IDs, provenance, deduplication"]
@@ -188,6 +221,43 @@ We investigate how chunk-level detection signals can be aggregated with semantic
 The title captures this shift in scope, rather than suggesting that prompt-injection classifiers alone are sufficient to determine whether a web page should be filtered.
 
 ## Corpus and data sources
+
+### Hugging Face authentication
+
+FineWeb streaming and Hugging Face tokenizer downloads use a token if one is
+available. Set `HF_TOKEN` for the current shell (recommended for scripts/CI):
+
+```bash
+export HF_TOKEN="hf_…"
+uv run python scripts/run_ingestion.py --config configs/default.yaml
+```
+
+Alternatively, run `uv run hf auth login` once and paste the token into the
+interactive prompt. The tools also recognize `HUGGINGFACE_HUB_TOKEN` and the
+saved Hugging Face CLI credential. Never commit a real token to source code,
+configuration, or this README. Without a valid token, public repositories may
+still work, but the Hub can warn about unauthenticated rate limits.
+
+### Batched ingestion and restart behaviour
+
+Ingestion resolves a moving FineWeb reference to one full commit SHA before
+opening the stream, then uses one continuous seeded/shuffled stream for the
+entire requested sample. It persists immutable batches (default 1,000 selected
+records each) and also writes the combined canonical Parquet at the usual
+`outputs.canonical_documents` path so the existing chunking command can consume
+it unchanged. Each canonical row has its stable `document_id`, parent
+`ingestion_run_id`, resolved `dataset_revision`, and `batch_id`; each batch has
+a separate manifest and checksums. The parent becomes `completed` only after
+all batches and the combined Parquet reconcile. Validation reads no more than
+256 rows per Arrow record batch, compares combined and batch rows in their
+writer-defined order, and checks global document-ID uniqueness with a temporary
+disk-backed SQLite index rather than retaining all records in memory. File
+SHA-256 is computed in 1 MiB blocks.
+
+For example, use `--sample-size 5000 --batch-size 1000`. A failed/interrupted
+stream is marked failed and must be restarted with a **new** run ID; shuffle
+state is not checkpointed, so exact mid-stream resume is not supported.
+Historical manifests are not retroactively assigned a dataset revision.
 
 ### Main corpus
 

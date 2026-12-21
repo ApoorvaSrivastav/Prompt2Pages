@@ -1,0 +1,263 @@
+PROMPT2PAGES REPOSITORY NAVIGATOR
+=================================
+
+Purpose
+-------
+This guide explains what each runnable Python script does, when to use it,
+what it reads and writes, and the intended order for the FineWeb data pilot.
+Run commands from the repository root (the directory containing pyproject.toml).
+
+Environment setup
+-----------------
+Activate the existing virtual environment:
+
+    source .venv/bin/activate
+
+Or let uv run a command inside the project environment without activation:
+
+    uv run python scripts/inspect_fineweb.py --help
+
+If Hugging Face authentication is needed, set HF_TOKEN in the shell before
+running a command. Do not put the token in this file, Python source, YAML, or
+Git-tracked files:
+
+    export HF_TOKEN="hf_your_token_here"
+
+FineWeb is public, so a token is ordinarily optional. The scripts pass the
+environment token when present. The Hugging Face client may also use a locally
+saved login.
+
+Recommended workflow
+--------------------
+1. Inspect a few source records before deciding how to process them.
+2. Ingest a bounded sample; this creates a unique ingestion run ID.
+3. Chunk that run's canonical Parquet file.
+4. Inspect one or more documents with the matching chunks file.
+
+1. scripts/inspect_fineweb.py
+-----------------------------
+Purpose: Stream a small number of FineWeb records and display their actual
+fields, Python value types, truncated text previews, missing/null counts,
+empty-document count, character lengths, and language distribution.
+
+When to run: First, when checking the source schema or investigating a dataset
+revision/configuration. It streams only the requested number of rows rather
+than downloading the full corpus.
+
+Usage:
+
+    uv run python scripts/inspect_fineweb.py
+    uv run python scripts/inspect_fineweb.py --count 10 --preview-chars 500
+    uv run python scripts/inspect_fineweb.py --repository HuggingFaceFW/fineweb --configuration sample-10BT --revision main
+
+Options:
+  --repository       Hugging Face dataset repository (default: HuggingFaceFW/fineweb)
+  --configuration    Dataset config/subset (default: sample-10BT)
+  --revision          Optional dataset revision (default: repository default)
+  --count             Maximum records to inspect (default: 5)
+  --preview-chars     Maximum characters displayed per text value (default: 1000)
+
+Reads: Hugging Face Hub FineWeb stream.
+Writes: Nothing; this command is read-only.
+
+2. scripts/run_ingestion.py
+---------------------------
+Purpose: Stream a bounded FineWeb sample, preserve the untouched source rows,
+map each row into a canonical DocumentRecord, and write a run manifest.
+
+When to run: After source inspection, to create a local pilot dataset that can
+be chunked and inspected. Each run gets a unique ID, so previous run files
+aren't intentionally overwritten.
+
+Usage:
+
+    uv run python scripts/run_ingestion.py
+    uv run python scripts/run_ingestion.py --sample-size 5
+    uv run python scripts/run_ingestion.py --config configs/default.yaml --sample-size 25
+
+Options:
+  --config       YAML settings file (default: configs/default.yaml)
+  --sample-size  Optional override of dataset.sample_size in the YAML file
+
+Reads: Dataset and seed settings from configs/default.yaml; FineWeb stream.
+Writes, using the current implementation's output root "data":
+  data/raw/<ingestion_run_id>/source_records.jsonl
+  data/processed/<ingestion_run_id>/documents.parquet
+  data/manifests/<ingestion_run_id>.json
+
+The raw JSONL retains source field names and values. The Parquet file contains
+canonical document records. The manifest records dataset/configuration,
+revision, sample size, seed, run ID, timestamp, and raw/canonical file paths.
+Generated data is ignored by Git.
+
+Important: output.raw_dir, output.processed_dir, and output.manifests_dir in
+the YAML currently describe intended locations; ingestion currently uses the
+fixed "data" root. The actual paths are reported in the manifest printed by
+the command. Use those exact paths in later commands.
+
+3. scripts/run_chunking.py
+--------------------------
+Purpose: Read canonical documents, tokenize each document, create ordered
+overlapping chunks with original-document character offsets, and save chunks
+separately as Parquet.
+
+When to run: After ingestion, using that run's canonical documents path. For
+rechunking, reuse the existing canonical artifact: its ingestion_run_id is
+preserved and every chunk command creates a new chunking_run_id.
+
+Usage (replace the run ID with the one printed by ingestion):
+
+    uv run python scripts/run_chunking.py --input data/processed/<ingestion_run_id>/documents.parquet
+    uv run python scripts/run_chunking.py --input data/processed/<ingestion_run_id>/documents.parquet --output data/chunks/pilot-chunks.parquet
+    uv run python scripts/run_chunking.py --config configs/default.yaml --input data/processed/<ingestion_run_id>/documents.parquet
+
+Options:
+  --config  YAML settings file (default: configs/default.yaml)
+  --input   Canonical documents Parquet path
+  --output  Chunk Parquet path; omitted means a unique chunks-<run_id>.parquet
+
+Chunk settings in configs/default.yaml:
+  chunking.chunk_size      Maximum tokenizer tokens per chunk (default: 512)
+  chunking.chunk_overlap   Repeated tokens between adjacent chunks (default: 64)
+  chunking.tokenizer_name  Hugging Face tokenizer name (default: bert-base-uncased)
+
+For E5-small-v2 embeddings, use the dedicated configs/e5-small-v2.yaml rather
+than the default config. It selects intfloat/e5-small-v2 with 500-token chunks
+and 64-token overlap, leaving margin under E5's 512-token input limit. Keep the
+result in a separate Parquet file so BERT and E5 chunking runs remain distinct:
+
+    uv run python scripts/run_chunking.py --config configs/e5-small-v2.yaml --input data/processed/<ingestion_run_id>/documents.parquet --output data/chunks/e5-small-v2-chunks.parquet
+
+When embedding document chunks later, prefix each text with "passage: " and use
+intfloat/e5-small-v2. E5 model guidance recommends passage/query prefixes for
+retrieval; the prefix is added for embedding, not stored into the source chunk,
+so original text and character offsets remain unchanged.
+
+The tokenizer is fetched from Hugging Face when not cached. If it cannot be
+loaded, the implementation falls back to whitespace token boundaries; in that
+case counts are whitespace-token counts, not model-token counts. FineWeb's
+source token_count remains a separate field from the chunk tokenizer count.
+
+Reads: Canonical documents Parquet and chunking settings.
+Writes: Chunk records to Parquet, by default under data/chunks/, plus a
+separate manifest at data/manifests/chunking/<chunking_run_id>.json.
+
+4. scripts/inspect_document.py
+------------------------------
+Purpose: Read a canonical document and optionally its chunks, show source and
+canonical metadata, display chunks in order, and verify each saved chunk text
+matches the original document substring identified by its offsets.
+
+When to run: After chunking, for lineage review, data quality checks, or to
+look up document IDs for downstream work. The inspector does not modify data.
+
+Usage:
+
+    uv run python scripts/inspect_document.py --documents data/processed/<ingestion_run_id>/documents.parquet
+    uv run python scripts/inspect_document.py --documents data/processed/<ingestion_run_id>/documents.parquet --chunks data/chunks/<chunk_file>.parquet --limit 2
+    uv run python scripts/inspect_document.py --documents data/processed/<ingestion_run_id>/documents.parquet --chunks data/chunks/<chunk_file>.parquet --document-id <document_id>
+    uv run python scripts/inspect_document.py --documents data/processed/<ingestion_run_id>/documents.parquet --chunks data/chunks/<chunk_file>.parquet --document-id <document_id> --full-text
+
+Options:
+  --documents    Required canonical documents Parquet file
+  --chunks       Optional chunks Parquet file
+  --document-id  Inspect one document by internal ID instead of the first N
+  --limit        Number of documents when no ID is specified (default: 3)
+  --full-text    Disable display truncation for document/chunk text
+
+The utility currently prints an integrity error and exits if a chunk's offsets
+do not reconstruct its saved text. When --chunks is omitted or the path is
+missing, document details can still be inspected but no chunk lineage is shown.
+
+5. scripts/verify_lineage.py
+----------------------------
+Purpose: Reconstruct a selected document's available history from its FineWeb
+source row through canonical storage and every discovered chunk artifact. It
+checks the stable source/internal ID mapping, SHA-256 and text equality, chunk
+offsets and parent IDs, chunk order/ID uniqueness, provenance, and artifact
+availability across ingestion runs. It never modifies or repairs records.
+
+When to run: After ingestion and chunking when auditing a document, especially
+before using it in a later embedding or retrieval stage.
+
+Usage:
+
+    uv run python scripts/verify_lineage.py --document-id <document_id>
+    uv run python scripts/verify_lineage.py --document-id <document_id> --data-dir data
+
+Options:
+  --document-id  Required internal document ID
+  --data-dir     Artifact root (default: data)
+
+The terminal report gives each check a PASS, FAIL, or INCOMPLETE result with a
+reason. Missing source records or ingestion manifests are INCOMPLETE because
+there is not enough evidence to verify that part of the lineage. A nonzero exit
+status indicates at least one failed or incomplete check. Chunking runs are
+discovered from chunk records and chunking manifests. New chunking runs write a
+separate manifest under data/manifests/chunking/. Historical chunks without
+ingestion IDs/manifests remain INCOMPLETE; the verifier does not invent lineage.
+Different configurations across separate runs are valid; conflicting settings
+attached to one chunking_run_id fail provenance.
+
+Reusable Python modules (not separate command-line scripts)
+------------------------------------------------------------
+src/prompt2pages/data/inspect_fineweb.py
+  Implements the FineWeb streaming inspection CLI and inspect_records helper.
+  Prefer scripts/inspect_fineweb.py for command-line use.
+
+src/prompt2pages/data/ingest.py
+  Implements ingest(...) and the ingestion CLI. Prefer scripts/run_ingestion.py.
+
+src/prompt2pages/data/chunk.py
+  Implements chunk_document(...) and the chunking CLI. Prefer scripts/run_chunking.py.
+
+src/prompt2pages/data/inspect_document.py
+  Implements inspect(...) and the document-inspection CLI. Prefer
+  scripts/inspect_document.py.
+
+src/prompt2pages/data/verify_lineage.py
+  Implements verify_lineage(document_id, data_dir) and the lineage audit CLI.
+  Prefer scripts/verify_lineage.py for command-line use.
+
+src/prompt2pages/schemas.py
+  Defines DocumentRecord, ChunkRecord, DetectionRecord, and stable document ID
+  generation. Import these types from application code; DetectionRecord is a
+  schema only and does not run a detector.
+
+src/prompt2pages/reproducibility.py
+  Defines set_random_seed(seed) for Python and optional NumPy RNG setup. Called
+  by ingestion; it is not a standalone CLI.
+
+Configuration and evidence
+--------------------------
+configs/default.yaml contains dataset, sample size, seed, output-path intentions,
+chunking, tokenizer, and experiment defaults. Some output path entries are not
+yet consumed by ingestion, as noted above.
+
+docs/fineweb-observed-schema.md records the fields observed in a five-record
+streaming sample and a representative source-to-canonical mapping.
+
+Example existing pilot run
+--------------------------
+The manifest at
+data/manifests/c05a60cfaf12420d86f2470f34359dac.json records a five-record
+FineWeb sample from HuggingFaceFW/fineweb / sample-10BT, seed 42, and these
+artifacts:
+
+    data/raw/c05a60cfaf12420d86f2470f34359dac/source_records.jsonl
+    data/processed/c05a60cfaf12420d86f2470f34359dac/documents.parquet
+
+Use the document path above as --input for chunking. The manifest does not
+record the chunk output; use the path printed by run_chunking when invoking
+inspect_document.
+
+Tests
+-----
+Unit tests use synthetic data and should not need FineWeb network access:
+
+    uv run pytest
+
+The test suite uses synthetic fixtures for schema mapping, chunk offsets and
+overlap, and lineage verification. Lineage negative cases cover modified text,
+incorrect offsets, wrong parent IDs, duplicate chunk IDs, missing source or
+manifest evidence, and conflicting configurations within one chunking run.

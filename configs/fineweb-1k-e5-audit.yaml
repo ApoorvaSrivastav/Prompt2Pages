@@ -1,0 +1,23 @@
+dataset:
+  repository: HuggingFaceFW/fineweb
+  configuration: sample-10BT
+  revision: null
+  streaming: true
+  sample_size: 1000
+  batch_size: 1000
+  shuffle_buffer_size: 10000
+random_seed: 42
+output:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  chunks_dir: data/chunks
+  manifests_dir: data/manifests
+chunking:
+  chunk_size: 500
+  chunk_overlap: 64
+  tokenizer_name: intfloat/e5-small-v2
+  tokenizer_revision: null
+  require_tokenizer: true
+  add_special_tokens: false
+experiment:
+  name: fineweb-1k-e5-audit

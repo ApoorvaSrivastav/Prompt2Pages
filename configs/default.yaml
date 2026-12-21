@@ -1,0 +1,20 @@
+dataset:
+  repository: HuggingFaceFW/fineweb
+  configuration: sample-10BT
+  revision: null
+  streaming: true
+  sample_size: 10
+  batch_size: 1000
+  shuffle_buffer_size: 10000
+random_seed: 42
+output:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  chunks_dir: data/chunks
+  manifests_dir: data/manifests
+chunking:
+  chunk_size: 512
+  chunk_overlap: 64
+  tokenizer_name: bert-base-uncased
+experiment:
+  name: pilot

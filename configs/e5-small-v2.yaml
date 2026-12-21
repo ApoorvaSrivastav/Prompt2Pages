@@ -1,0 +1,28 @@
+# FineWeb pilot defaults with chunk boundaries tailored to E5-small-v2.
+dataset:
+  repository: HuggingFaceFW/fineweb
+  configuration: sample-10BT
+  revision: null
+  streaming: true
+  sample_size: 10
+
+# Keep the same run seed for reproducible pipeline behavior.
+random_seed: 42
+
+# Keep output locations aligned with the project's standard data layout.
+output:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  chunks_dir: data/chunks
+  manifests_dir: data/manifests
+
+# E5 supports up to 512 input tokens; 500 content tokens leave room for
+# the E5 passage prefix and tokenizer-added special tokens at embedding time.
+chunking:
+  chunk_size: 500
+  chunk_overlap: 64
+  tokenizer_name: intfloat/e5-small-v2
+
+# Name this configuration distinctly from the existing BERT chunk run.
+experiment:
+  name: e5-small-v2-pilot
