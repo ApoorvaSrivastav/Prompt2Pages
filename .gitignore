@@ -10,3 +10,4 @@ artifacts/
 *.npy
 *.parquet
 *.log
+fineweb_1k_chunks_9ded22c3f6a94cda95e933bcf24adb62_chunking_config.numbers
