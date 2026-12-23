@@ -5,6 +5,7 @@ datasets
 numpy
 pandas
 pyarrow
+pymupdf
 scipy
 scikit-learn
 pyyaml

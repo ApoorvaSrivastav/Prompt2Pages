@@ -1,0 +1,20 @@
+# A1 split assignment protocol. The revision is pinned from the completed
+# fineweb-5k-batch-20261218-retry manifest; historical data remains untouched.
+dataset:
+  repository: HuggingFaceFW/fineweb
+  configuration: sample-10BT
+  revision: 9bb295ddab0e05d785b879661af7260fed5140fc
+  streaming: true
+  random_seed: 42
+  shuffle_buffer_size: 10000
+  batch_size: 1000
+split:
+  protocol_version: "v1"
+  hash_algorithm: "sha256"
+  namespace: "prompt2pages:fineweb:split:v1"
+  assignment_key: "document_id"
+  seed_threshold_numerator: 1
+  seed_threshold_denominator: 5
+  seed_target_documents: 5000
+  evaluation_target_documents: 50000
+  selection_policy: "first_unique_documents_in_pinned_stream"

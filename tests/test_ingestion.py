@@ -55,7 +55,10 @@ def test_5k_continuous_stream_batches_lineage_and_cache(tmp_path, monkeypatch):
     assert {batch["dataset_revision"] for batch in batches} == {SHA}
     assert [(b["batch_ordinal_start"], b["batch_ordinal_end"]) for b in batches] == [
         (0, 999), (1000, 1999), (2000, 2999), (3000, 3999), (4000, 4999)]
-    assert all(json.loads(open(b["manifest"], encoding="utf-8").read())["dataset_revision"] == SHA for b in batches)
+    assert all(
+        json.loads(Path(b["manifest"]).read_text(encoding="utf-8"))["dataset_revision"] == SHA
+        for b in batches
+    )
     combined = pd.read_parquet(result["outputs"]["canonical_documents"])
     assert len(combined) == combined.document_id.nunique() == 5_000
     assert set(combined.ingestion_run_id) == {"five-k"}

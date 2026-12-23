@@ -259,6 +259,55 @@ stream is marked failed and must be restarted with a **new** run ID; shuffle
 state is not checkpointed, so exact mid-stream resume is not supported.
 Historical manifests are not retroactively assigned a dataset revision.
 
+### FineWeb split assignment (A1)
+
+The new split protocol is recorded in
+[`configs/fineweb-partition-v1.yaml`](configs/fineweb-partition-v1.yaml). It
+assigns canonical document IDs using SHA-256 over the UTF-8 namespace, a NUL
+separator, and the UTF-8 ID. The unsigned big-endian digest is compared with
+`floor(2**256 / 5)`: values below the threshold are `seed`; all others are
+`evaluation`. This is a deterministic per-ID assignment, not an exact ratio
+for any finite stream prefix. Later collection steps take the first 5,000
+unique seed members and first 50,000 unique evaluation members from the
+configured pinned stream. This partition assignment does not read document
+text or mutate historical ingestion artifacts.
+
+The A2/A3 collection manifests must additionally record `stream_records_examined`,
+`duplicate_documents_skipped`, `selected_documents`, `persisted_documents`,
+`output_artifacts` (paths or stable references), `batch_count`, `batch_size`,
+and `collection_status`. These are required future collection-outcome fields;
+A1 does not create or claim values for them. `stream_records_examined` counts
+physical records read from the stream, including deterministic replay on resume;
+`duplicate_documents_skipped` counts repeated seed-partition IDs after their
+first occurrence. `selected_documents` counts distinct seed IDs chosen for the
+run, and `persisted_documents` counts those validated in committed batch
+artifacts. `resume_records_replayed` is separate so replayed existing IDs are
+not misreported as duplicates.
+
+### A3 evaluation-partition collection
+
+A3 uses `src/prompt2pages/collect_evaluation_partition.py` with the A1
+configuration and writes to a run-scoped `fineweb-eval-50k-a3-<run-id>` path
+under `data/processed`, `data/raw`, and `data/manifests`. For example:
+
+```bash
+uv run python -m prompt2pages.collect_evaluation_partition \
+  --config configs/fineweb-partition-v1.yaml \
+  --run-id 20261222T165502Z
+```
+
+The collector takes the first 50,000 unique IDs assigned to `evaluation` in
+the deterministic pinned stream. It does not reuse the A2 seed sample. Each
+1,000-document batch includes canonical Parquet, raw JSONL, a `batch.json`
+manifest, sizes, checksums, and ID-count validation. The final A3 manifest
+keeps the completing attempt's successful selection counts separate from
+failed-attempt telemetry. On retry, committed batches are validated and the
+same shuffled stream is replayed from its beginning, skipping validated IDs;
+if all target batches are already committed, they are reconciled without
+opening FineWeb. Throughput is persisted unique documents divided by the
+completing attempt's elapsed seconds, not records read or cumulative retry
+time. A3 is collection only; it does not label, chunk, embed, or classify.
+
 ### Main corpus
 
 The planned corpus is the Hugging Face FineWeb `sample-10BT` dataset,

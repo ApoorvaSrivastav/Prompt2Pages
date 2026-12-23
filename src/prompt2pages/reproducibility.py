@@ -1,5 +1,97 @@
-"""Reproducibility helpers."""
+"""Deterministic sampling and reproducibility helpers."""
+import hashlib
 import random
+from typing import Any
+
+
+def fineweb_document_partition(
+    document_id: str,
+    *,
+    namespace: str,
+    seed_threshold_numerator: int,
+    seed_threshold_denominator: int,
+) -> str:
+    """Assign a canonical document ID to the frozen seed/evaluation split.
+
+    This is independent of text, stream position, batching, and process state.
+    Split settings are required keyword arguments so callers must use the
+    recorded protocol configuration rather than hidden defaults.
+    """
+    if not isinstance(document_id, str):
+        raise TypeError("document_id must be a string")
+    if len(document_id) != 64 or any(char not in "0123456789abcdef" for char in document_id):
+        raise ValueError("document_id must be a canonical lowercase 64-character SHA-256 hex string")
+    if not isinstance(namespace, str) or not namespace:
+        raise ValueError("namespace must be a non-empty string")
+    if (not isinstance(seed_threshold_numerator, int)
+            or isinstance(seed_threshold_numerator, bool)
+            or not isinstance(seed_threshold_denominator, int)
+            or isinstance(seed_threshold_denominator, bool)
+            or seed_threshold_denominator <= 0
+            or not 0 <= seed_threshold_numerator <= seed_threshold_denominator):
+        raise ValueError("seed threshold must be a valid integer fraction in [0, 1]")
+
+    hash_input = namespace.encode("utf-8") + b"\0" + document_id.encode("utf-8")
+    digest = hashlib.sha256(hash_input).digest()
+    hash_value = int.from_bytes(digest, byteorder="big", signed=False)
+    threshold = ((1 << 256) * seed_threshold_numerator) // seed_threshold_denominator
+    return "seed" if hash_value < threshold else "evaluation"
+
+
+def partition_provenance(dataset: dict[str, Any], split: dict[str, Any]) -> dict[str, Any]:
+    """Build the manifest-ready dataset, stream, and frozen split description."""
+    required_dataset = (
+        "repository", "configuration", "revision", "streaming", "random_seed",
+        "shuffle_buffer_size", "batch_size",
+    )
+    missing = [key for key in required_dataset if key not in dataset or dataset[key] in (None, "")]
+    revision = dataset.get("revision")
+    if missing:
+        raise ValueError(f"dataset configuration is missing required values: {', '.join(missing)}")
+    if not isinstance(revision, str) or len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+        raise ValueError("dataset revision must be a full lowercase 40-character commit SHA")
+    if not isinstance(dataset["streaming"], bool):
+        raise TypeError("dataset streaming must be a boolean")
+    if (not isinstance(dataset["random_seed"], int) or isinstance(dataset["random_seed"], bool)):
+        raise TypeError("dataset random_seed must be an integer")
+    for key in ("shuffle_buffer_size", "batch_size"):
+        if not isinstance(dataset[key], int) or isinstance(dataset[key], bool) or dataset[key] <= 0:
+            raise ValueError(f"dataset {key} must be a positive integer")
+    required_split = (
+        "protocol_version", "hash_algorithm", "namespace", "assignment_key",
+        "seed_threshold_numerator", "seed_threshold_denominator",
+        "seed_target_documents", "evaluation_target_documents", "selection_policy",
+    )
+    missing = [key for key in required_split if key not in split]
+    if missing:
+        raise ValueError(f"split configuration is missing required values: {', '.join(missing)}")
+    if split["protocol_version"] != "v1":
+        raise ValueError("unsupported partition protocol version")
+    frozen_v1 = {
+        "hash_algorithm": "sha256",
+        "assignment_key": "document_id",
+        "namespace": "prompt2pages:fineweb:split:v1",
+        "seed_threshold_numerator": 1,
+        "seed_threshold_denominator": 5,
+        "selection_policy": "first_unique_documents_in_pinned_stream",
+    }
+    incompatible = [key for key, expected in frozen_v1.items() if split[key] != expected]
+    if incompatible:
+        details = ", ".join(f"{key} must be {frozen_v1[key]!r}" for key in incompatible)
+        raise ValueError(f"incompatible settings for partition protocol v1: {details}")
+    return {
+        "dataset_repository": dataset["repository"],
+        "dataset_configuration": dataset["configuration"],
+        "dataset_revision": revision,
+        "stream_config": {
+            "streaming": dataset["streaming"],
+            "random_seed": dataset["random_seed"],
+            "shuffle_buffer_size": dataset["shuffle_buffer_size"],
+            "batch_size": dataset["batch_size"],
+        },
+        "split": {key: split[key] for key in required_split},
+        "threshold_semantics": "seed if unsigned_big_endian_sha256 < floor(2**256 * numerator / denominator); otherwise evaluation",
+    }
 
 
 def set_random_seed(seed: int) -> None:
