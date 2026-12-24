@@ -1,0 +1,22 @@
+# Step C2 frozen configuration for Step B seed-page ingestion and later chunking.
+# This configuration is intentionally separate from all FineWeb configurations.
+seed_pages:
+  input_manifest: data/seeds/seed_sources.csv
+  source_root: data/seeds/raw_sources/seed_pages
+  output_dir: data/processed/seed-pages
+  manifests_dir: data/manifests/seed-ingestion
+  dataset_config: step-b-seed-pages-v1
+  parent_parquet: data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet
+  ingestion_manifest: data/manifests/seed-ingestion/seed-pages-c3-r1-20261224.json
+
+tokenizer:
+  name: intfloat/e5-small-v2
+  # Immutable model commit resolved by the existing E5 chunking runs.
+  revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  require_tokenizer: true
+
+chunking:
+  max_complete_input_tokens: 512
+  overlap: 64
+  embedding_prefix: "passage: "
+  add_special_tokens: true

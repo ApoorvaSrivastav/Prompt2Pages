@@ -36,7 +36,7 @@ Step D has a deliberately coarser task: `possibly_relevant` versus `clearly_unre
 9. **Research claims must match the sample design:** report sample-based estimates as such. Use inclusion-probability weights when estimating population quantities from stratified samples. Do not report unweighted stratified sample rates as corpus prevalence.
 10. **No automatic scale-up:** a 50k run requires the relevant engineering checks and a separate explicit human go/no-go decision.
 
-## 3. Current project status (as of 22 December 2026)
+## 3. Current project status (as of 24 December 2026)
 
 The project has an established FineWeb data-foundation engineering history, but the active experiment is still being prepared. Do not describe the entire A–U pipeline as complete.
 
@@ -56,19 +56,27 @@ The project knowledge base records work and specifications covering:
 
 **Evidence caveat:** Codex Instructions 001–010 are task specifications and review prompts, not proof that every requested task passed. The Step A status note records the foundation and its known evidence caveats. In particular, Instruction 009 and Instruction 010 require actual audit/readiness reports and evidence; do not claim their gates passed without checking those reports in the repository. The current knowledge-base archive contains Instructions 001–010; no separately numbered Instruction 000 was present in that archive.
 
-### 3.2 Existing checkpoint versus active Step A
+### 3.2 Existing checkpoint versus completed active Step A
 
-An earlier 5k checkpoint exists in the historical ingestion workflow. It must **not** automatically be treated as the new 5,000-document seed-background sample. The active experiment requires a new deterministic 20/80 hash split unless the existing checkpoint is independently shown to satisfy the exact new sampling contract.
+An earlier 5k checkpoint exists in the historical ingestion workflow. It is **not** the active 5,000-document seed-background sample. The active experiment's new deterministic 20/80 hash split was completed in the `a2`/`a3` runs and is evidenced by the manifests below. Historical checkpoints remain separate artifacts.
 
-### 3.3 Active A–E plan
+Evidence:
 
-- **A — Deterministic FineWeb shard split:** pending implementation/verification for the new experiment. Hash document IDs into a 20% seed slice and 80% evaluation slice. Persist the first 5,000 seed-slice documents as the Step I FineWeb background sample; count later seed-slice records without persisting their text. Collect exactly 50,000 evaluation-slice documents. Record hash algorithm, salt/namespace, assignment rule, IDs, manifests, dataset revision, and configuration. Keep evaluation content unread for seed/centroid/lexicon construction until Step K.
-- **B — Seed-page collection:** manual collection of approximately 80 text-based pages from GitHub READMEs, LessWrong, arXiv, and Medium. Include potentially actionable/teaching content and legitimate discussion/defence content. Preserve a manifest and provenance. Collection was described as in progress; verify actual files and counts before reporting completion. Do not build a crawler/API ingestion system for this small collection unless scale requires it.
-- **C — Seed chunking:** use only the `intfloat/e5-small-v2` tokenizer. The frozen setting is a 512-token **complete model-input budget**, with 64-token overlap. Add `passage: ` at embedding-input construction time, not to stored `chunk_text`. Account for the prefix and special tokens so the complete encoded input stays within 512. Preserve source/document IDs, chunk ID/index, heading/section metadata where available, offsets, tokenizer revision, and run identity. The Markdown heading-boundary policy remains an explicit decision to resolve; do not silently assume it is frozen.
+- [`data/manifests/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z.json`](data/manifests/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z.json) records a completed 5,000-document seed slice.
+- [`data/manifests/fineweb-eval-50k-a3-20261222T165502Z.json`](data/manifests/fineweb-eval-50k-a3-20261222T165502Z.json) records a completed 50,000-document evaluation slice under the SHA-256 namespace split.
+- [`data/manifests/fineweb-eval-50k-a3-20261222T165502Z-reconciliation.json`](data/manifests/fineweb-eval-50k-a3-20261222T165502Z-reconciliation.json) records `status: PASS` for the evaluation reconciliation.
+
+These artifacts establish the collection/split outputs. They do not by themselves establish every historical engineering-readiness gate; consult the relevant audit reports before making stronger readiness claims.
+
+### 3.3 Active A–E plan and current status
+
+- **A — Deterministic FineWeb shard split: complete for the active collection runs.** Hash document IDs into a 20% seed slice and 80% evaluation slice. The active run persisted 5,000 seed-slice documents and exactly 50,000 evaluation-slice documents, with hash algorithm, namespace, assignment rule, IDs, manifests, dataset revision, and configuration recorded. Evaluation content remains separate from seed/centroid/lexicon construction until Step K.
+- **B — Seed-page collection: complete for the collected Step B set, with source coverage documented.** The checked collection contains 102 Markdown pages: GitHub 30, LessWrong 40, and arXiv 32. No Medium Markdown pages are present in the completed set. The shared manifest and source files are preserved under [`data/seeds/`](data/seeds/). The collection is targeted rather than representative; do not infer source prevalence from it.
+- **C — Seed ingestion, heading metadata, chunking, and audit: frozen with documented minor limitations.** C1 audited the reusable infrastructure; C2 froze [`configs/seed-e5-small-v2.yaml`](configs/seed-e5-small-v2.yaml); C3 produced 102 canonical parent records in [`data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet`](data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet); C4 added source-preserving ATX/Setext heading metadata; C5 produced 2,606 E5 chunks in [`data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet`](data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet); and C6 audited 15 deterministic samples with 6 `PASS`, 9 `MINOR_ISSUE`, and no major or unusable chunks. The frozen rules are a complete 512-token E5 input budget including `passage: ` and special tokens, 64 source-token overlap, no tokenizer fallback, exact source substrings, and no forced heading-boundary chunking. The C6 recommendation is to freeze Step C while documenting HTML/table boundary fragments and arXiv PDF extraction/page-label artefacts.
 - **D — LLM coarse discard:** Qwen is used only to conservatively distinguish `clearly_unrelated` from `possibly_relevant` seed chunks. Ambiguous content and technical failures must be retained as `possibly_relevant`. Preserve raw response, parsed result, model/runtime version, prompt text/hash, input identity, and discard manifest. Manually spot-check 30 discarded items. Discarded items must not enter centroid or lexicon construction. Exact Qwen model, prompt, and final aggregation policy must be frozen before the run.
 - **E — Human-label seed survivors:** not yet executed in the active plan. Human-label survivors as `teaches`, `discusses`, `unrelated`, or `borderline`. Targets are 100–200 `teaches` and 150–300 `discusses`, subject to source diversity; do not force quotas by relabelling. One source should be approximately 30% or less of a class where feasible. The use/exclusion of `borderline` for centroid and lexicon fitting must be explicitly decided.
 
-Planning documents for Steps B, C, and D are present in the project knowledge-base archive. Their presence means the workflow is specified, not that the corresponding data or code has been executed.
+Planning documents for Steps B, C, and D are present in the project knowledge-base archive. For Steps B and C, the completion claims above are additionally backed by repository manifests, Parquet artifacts, tests, and the C6 audit report. Step D remains specified but unexecuted.
 
 ### 3.4 Later active pipeline (not yet assumed complete)
 

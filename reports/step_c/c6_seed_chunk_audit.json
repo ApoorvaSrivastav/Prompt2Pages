@@ -1,0 +1,33 @@
+{
+  "audit_id": "step-c-c6-seed-chunk-audit",
+  "sampling_seed": 20261224,
+  "input_parent_documents": "data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet",
+  "input_chunks": "data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet",
+  "input_manifest": "data/manifests/seed-chunking/seed-chunks-c5-r1-20261224.json",
+  "sample_count": 15,
+  "source_counts": {"GitHub": 5, "LessWrong": 5, "arXiv": 5},
+  "quality_counts": {"PASS": 6, "MINOR_ISSUE": 9, "MAJOR_ISSUE": 0, "UNUSABLE": 0},
+  "issue_category_counts": {
+    "CONTENT_LOSS": 0,
+    "OFFSET_ERROR": 0,
+    "HEADING_ERROR": 0,
+    "CODE_FRAGMENTATION": 0,
+    "TABLE_FRAGMENTATION": 1,
+    "PAGE_ARTIFACT": 3,
+    "METADATA_CONTAMINATION": 0,
+    "CONTEXT_FRAGMENTATION": 8,
+    "TOKEN_BUDGET_ERROR": 0,
+    "OTHER": 0
+  },
+  "checks": {
+    "all_traceable_to_parent": true,
+    "all_offsets_valid": true,
+    "all_content_preserved": true,
+    "all_heading_metadata_valid": true,
+    "all_complete_inputs_at_most_512": true,
+    "maximum_observed_complete_input_tokens": 512,
+    "critical_content_corruption_found": false,
+    "systematic_source_family_failure": false
+  },
+  "recommendation": "FREEZE_STEP_C_WITH_DOCUMENTED_MINOR_LIMITATIONS"
+}

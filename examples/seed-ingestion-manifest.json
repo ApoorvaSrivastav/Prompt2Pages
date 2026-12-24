@@ -1,0 +1,36 @@
+{
+  "run_id": "seed-pages-<input-fingerprint-prefix>",
+  "status": "completed",
+  "created_at": "<UTC timestamp>",
+  "input_manifest": "data/seeds/seed_sources.csv",
+  "source_root": "data/seeds/raw_sources/seed_pages",
+  "source_counts": {
+    "GitHub": 0,
+    "LessWrong": 0,
+    "arXiv": 0,
+    "Medium": 0
+  },
+  "original_file_paths": [],
+  "documents": [
+    {
+      "document_id": "<sha256>",
+      "source": "GitHub",
+      "filename": "Repo_001.md",
+      "file_path": "data/seeds/raw_sources/seed_pages/github/Repo_001.md",
+      "url": "https://github.com/example/repository",
+      "content_sha256": "<sha256>"
+    }
+  ],
+  "invalid_files": [],
+  "document_count": 0,
+  "effective_configuration": {},
+  "tokenizer_provenance": {
+    "name": "intfloat/e5-small-v2",
+    "revision": "<immutable commit>",
+    "resolved_revision": "<immutable commit>",
+    "required": true
+  },
+  "outputs": {
+    "documents": "data/processed/seed-pages/<run-id>/documents.parquet"
+  }
+}
