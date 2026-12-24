@@ -1,0 +1,5 @@
+4c47bb10c1d9bbdc87b8b936a14a741ce067f807ef9af725a036ea3f6c3afcd9  data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet
+44d3c16eefb8d2b02ec9af2ef9900a18c5b7c5b61f1d2233c24476e5aa8e5049  data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet
+d0e9f8ed0167a03fb5c35523cdeb496b680cfe3c2715e847feb7b716c3708e43  data/manifests/seed-ingestion/seed-pages-c3-r1-20261224.json
+8f750dbd60ca3604275a4c687f715d7a7aeae115a91622a8de9ff75352fa1592  data/manifests/seed-chunking/seed-chunks-c5-r1-20261224.json
+d89678cfe269d83fcd160980bb7941aa7d77a09b83acd2aeba56d1b3c40cc752  configs/seed-e5-small-v2.yaml
