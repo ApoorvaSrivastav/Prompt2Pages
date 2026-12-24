@@ -1,0 +1,4 @@
+source_family,chunk_count,unique_document_count,contribution_percent,chunks_per_document_min,chunks_per_document_mean,chunks_per_document_median,chunks_per_document_max
+GitHub,395,30,15.157329240214889,1,13.166666666666666,6.0,70
+LessWrong,596,40,22.870299309286263,2,14.9,11.5,47
+arXiv,1615,32,61.97237145049885,18,50.46875,45.5,145

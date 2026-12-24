@@ -26,6 +26,8 @@ run-ingestion = "prompt2pages.data.ingest:main"
 run-chunking = "prompt2pages.data.chunk:main"
 inspect-document = "prompt2pages.data.inspect_document:main"
 verify-lineage = "prompt2pages.data.verify_lineage:main"
+run-seed-embeddings = "prompt2pages.data.seed_embeddings:main"
+run-seed-embedding-audit = "prompt2pages.data.seed_embedding_audit:main"
 
 [build-system]
 requires = ["hatchling"]
