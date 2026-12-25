@@ -1,0 +1,23 @@
+step: H5
+version: h5-prompt-embeddings-v1
+input:
+  chunks: data/processed/prompt_examples_h4/h4-prompt-chunks-v1/chunks.parquet
+  manifest: data/manifests/prompt-example-chunking/h4-prompt-chunks-v1.json
+  expected_sha256: f0fe167a2b9d89c47bf9b0f46d74238a2c49f15cdd06c4b2cef812766874dac6
+  expected_count: 133559
+model:
+  name: intfloat/e5-small-v2
+  revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  tokenizer_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  prefix: "passage: "
+  max_sequence_length: 512
+  dimension: 384
+  dtype: float32
+  normalization: row-wise L2
+inference:
+  batch_size: 256
+  device: mps
+output:
+  directory: data/processed/prompt_examples_h5/h5-e5-small-v2-v1
+  manifest: data/processed/prompt_examples_h5/h5-e5-small-v2-v1/manifest.json
+  report: reports/step_h5_prompt_embeddings_audit.md

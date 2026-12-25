@@ -28,6 +28,9 @@ inspect-document = "prompt2pages.data.inspect_document:main"
 verify-lineage = "prompt2pages.data.verify_lineage:main"
 run-seed-embeddings = "prompt2pages.data.seed_embeddings:main"
 run-seed-embedding-audit = "prompt2pages.data.seed_embedding_audit:main"
+run-seed-duplicate-classification = "prompt2pages.data.seed_duplicate_classification:main"
+run-seed-step-d = "prompt2pages.data.seed_step_d:main"
+screen-seed-chunks = "prompt2pages.data.seed_step_d_v2:main"
 
 [build-system]
 requires = ["hatchling"]

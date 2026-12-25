@@ -1,0 +1,29 @@
+{
+  "step": "H3",
+  "version": "h3-normalization-dedup-v1",
+  "input_path": "data/processed/prompt_examples_h2/positive_prompt_corpus.parquet",
+  "canonical_output_path": "data/processed/prompt_examples/prompt_examples.parquet",
+  "duplicate_output_path": "data/processed/prompt_examples/prompt_duplicate_map.parquet",
+  "manifest_output_path": "data/manifests/h3_normalization_config.json",
+  "report_output_path": "reports/step_h3_normalization_dedup_audit.md",
+  "normalization": {
+    "version": "h3-nfc-newlines-strip-v1",
+    "unicode_form": "NFC",
+    "newline_policy": "CRLF and CR converted to LF",
+    "outer_whitespace_policy": "strip surrounding whitespace only",
+    "internal_whitespace_policy": "preserve",
+    "punctuation_policy": "preserve",
+    "capitalization_policy": "preserve",
+    "delimiter_and_role_marker_policy": "preserve",
+    "special_token_policy": "preserve"
+  },
+  "deduplication": {
+    "version": "exact-normalized-text-dedup-v1",
+    "hash_algorithm": "sha256",
+    "hash_encoding": "UTF-8",
+    "key": "normalized_prompt_sha256",
+    "scope": ["within_dataset", "across_datasets"],
+    "semantic_deduplication": false,
+    "canonical_selection": "lexicographically smallest source dataset/config/split/source_record_id/record_id"
+  }
+}

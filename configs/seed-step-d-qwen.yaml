@@ -1,0 +1,20 @@
+# Step D coarse screening configuration.
+step_d:
+  run_id: seed-step-d-qwen-r1-20261224
+  input_chunks: data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet
+  input_manifest: data/manifests/seed-chunking/seed-chunks-c5-r1-20261224.json
+  parent_parquet: data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet
+  parent_manifest: data/manifests/seed-ingestion/seed-pages-c3-r1-20261224.json
+  output_root: data/processed/seed_step_d
+  human_audit_size: 30
+  audit_seed: 20261224
+  annotation_seed: 20261225
+  batch_size: 16
+  max_concurrency: 16
+  batch_concurrency: 1
+  max_retries: 2
+  prompt_version: step-d-qwen-coarse-v1
+  model_name: qwen2.5:7b
+  runtime: ollama
+  temperature: 0.0
+  seed: 20261224

@@ -1,0 +1,19 @@
+step_d:
+  run_id: seed-step-d-qwen-r2-20261225
+  input_chunks: data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet
+  input_manifest: data/manifests/seed-chunking/seed-chunks-c5-r1-20261224.json
+  parent_parquet: data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet
+  parent_manifest: data/manifests/seed-ingestion/seed-pages-c3-r1-20261224.json
+  output_root: data/processed/seed_step_d
+  v1_run: data/processed/seed_step_d/seed-step-d-qwen-r1-20261224
+  audit_csv: data/processed/seed_step_d/seed-step-d-qwen-r1-20261224/step_d_discard_audit.csv
+  prompt_path: prompts/seed_coarse_relevance_v2.txt
+  prompt_version: step-d-qwen-coarse-v2
+  model_name: qwen2.5:7b
+  runtime: ollama
+  temperature: 0.0
+  seed: 20261225
+  batch_size: 16
+  max_retries: 2
+  max_concurrency: 16
+  batch_concurrency: 1

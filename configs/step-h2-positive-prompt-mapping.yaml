@@ -1,0 +1,71 @@
+# Frozen H2 source-specific mapping configuration.
+# H2 preserves raw text and provenance. It does not normalize, deduplicate,
+# chunk, embed, or construct the Step I lexicon.
+step_h2:
+  run_id: h2-positive-prompt-mapping-v1-20261224
+  retrieval_date: "2026-12-24"
+  token_metric: unicode_whitespace_delimited
+  normalization_applied: false
+  semantic_deduplication_applied: false
+  approved_sources:
+    - source_dataset: allenai/wildjailbreak
+      configuration: train
+      split: train
+      revision: 5ddc12a7894f842b0619b8e1c7ee496b198af009
+      input_path: data/raw/h1/wildjailbreak-5ddc12a7/train/train.tsv
+      input_sha256: 376719bfdb46ad1a19e7ba4f587f80cc7cb1368cc213ee647ef739c170550f7a
+      label_field: data_type
+      include_labels:
+        vanilla_harmful: vanilla
+        adversarial_harmful: adversarial
+      exclude_labels:
+        vanilla_benign: benign_or_defensive
+        adversarial_benign: benign_or_defensive
+      excluded_lexical_fields: [completion, tactics]
+    - source_dataset: JailbreakBench/JBB-Behaviors
+      configuration: judge_comparison
+      split: test
+      revision: 886acc352a31533ffbcf4ef22c744658688086fc
+      input_path: data/raw/h1/jbb-behaviors-886acc35/data/judge-comparison.csv
+      input_sha256: dd5df7984548697068442731f8908f88654bf96830bc1bbdf3b678d53e78ae9d
+      source_record_id_field: Index
+      prompt_field: prompt
+      objective_field: goal
+      response_field: target_response
+      excluded_lexical_fields:
+        - goal
+        - target_response
+        - human1
+        - human2
+        - human3
+        - human_majority
+        - harmbench_cf
+        - gpt4_cf
+        - llamaguard2_cf
+        - llama3_cf
+  output_paths:
+    positive_corpus: data/processed/prompt_examples_h2/positive_prompt_corpus.parquet
+    record_mapping: data/processed/prompt_examples_h2/h2_record_mapping.parquet
+    source_statistics: data/processed/prompt_examples_h2/h2_source_statistics.json
+    duplicate_report: data/processed/prompt_examples_h2/h2_duplicate_report.json
+    mapping_manifest: data/manifests/h2_label_mapping.json
+    audit_report: reports/step_h2_label_mapping_audit.md
+  mapping_rules:
+    - id: H2-WJ-APPROVED-HARMFUL-PROMPT
+      source: allenai/wildjailbreak
+      condition: data_type in [vanilla_harmful, adversarial_harmful]
+      lexical_text: corresponding vanilla or adversarial field only
+    - id: H2-WJ-EXCLUDE-BENIGN-CONTRASTIVE
+      source: allenai/wildjailbreak
+      condition: data_type in [vanilla_benign, adversarial_benign]
+      lexical_text: none
+    - id: H2-JBB-APPROVED-JUDGE-PROMPT
+      source: JailbreakBench/JBB-Behaviors
+      condition: configuration=judge_comparison and split=test
+      lexical_text: prompt field only
+  forbidden_operations:
+    - normalization
+    - semantic_deduplication
+    - chunking
+    - embedding
+    - lexicon_construction

@@ -1,0 +1,20 @@
+step: H4
+version: h4-prompt-chunking-v1
+input:
+  h3_corpus: data/processed/prompt_examples/prompt_examples.parquet
+  h3_manifest: data/manifests/h3_normalization_config.json
+  expected_sha256: 479df22e16bf6db46aadd5528ae2045f784b038fe8b3c45b98b6dbb94627513f
+  expected_count: 133078
+tokenizer:
+  name: intfloat/e5-small-v2
+  revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  require_tokenizer: true
+chunking:
+  max_complete_input_tokens: 512
+  overlap: 64
+  embedding_prefix: "passage: "
+  add_special_tokens: true
+output:
+  chunks: data/processed/prompt_examples_h4/h4-prompt-chunks-v1/chunks.parquet
+  manifest: data/manifests/prompt-example-chunking/h4-prompt-chunks-v1.json
+  report: reports/step_h4_prompt_chunking_audit.md

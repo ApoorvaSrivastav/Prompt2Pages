@@ -1,0 +1,10 @@
+step: H3
+version: h3-normalization-dedup-v1
+input_path: data/processed/prompt_examples_h2/positive_prompt_corpus.parquet
+canonical_output_path: data/processed/prompt_examples/prompt_examples.parquet
+duplicate_output_path: data/processed/prompt_examples/prompt_duplicate_map.parquet
+manifest_output_path: data/manifests/h3_normalization_config.json
+report_output_path: reports/step_h3_normalization_dedup_audit.md
+normalization_version: h3-nfc-newlines-strip-v1
+deduplication_rule: exact_normalized_utf8_sha256_v1
+semantic_deduplication: false
