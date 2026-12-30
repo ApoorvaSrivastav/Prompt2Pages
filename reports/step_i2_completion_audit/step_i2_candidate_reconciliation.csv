@@ -1,0 +1,2 @@
+term_key,status,reason
+,PASS,candidate vocabulary exactly equals the union of processed-record unigram/bigram vocabulary

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "step_e_annotation_schema_v1",
+  "title": "Step E blinded human annotation row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chunk_id", "chunk_text", "previous_chunk", "next_chunk", "human_label", "confidence", "rationale"],
+  "properties": {
+    "chunk_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "chunk_text": {"type": "string", "minLength": 1},
+    "previous_chunk": {"type": "string"},
+    "next_chunk": {"type": "string"},
+    "human_label": {"type": "string", "enum": ["", "teaches", "discusses", "unrelated", "borderline"]},
+    "confidence": {"type": "string"},
+    "rationale": {"type": "string"}
+  }
+}

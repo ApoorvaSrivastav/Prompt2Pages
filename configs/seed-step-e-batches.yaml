@@ -1,0 +1,16 @@
+step_e_batches:
+  c5_chunks: data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet
+  c5_manifest: data/manifests/seed-chunking/seed-chunks-c5-r1-20261224.json
+  c3_parents: data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet
+  c3_manifest: data/manifests/seed-ingestion/seed-pages-c3-r1-20261224.json
+  step_d_run: data/processed/seed_step_d/seed-step-d-qwen-r4-20261225
+  step_d_run_id: seed-step-d-qwen-r4-20261225
+  rubric_path: reports/step_e/step_e_annotation_rubric_v1_frozen.md
+  rubric_sha256: e432e07b64de31fa29f202f1843efe6ac1bbfe97d94afdf6f7ec4e87f32b010d
+  pilot_path: data/processed/seed_step_e/step-e-pilot-r1-20261225/step_e_pilot_final_adjudicated_v1.csv
+  pilot_sha256: cf8b3235024cec847fd2d79161bb33e681965d7c788ce94d48c065ae5ba9eb0b
+  pilot_freeze_manifest: data/processed/seed_step_e/step-e-pilot-r1-20261225/step_e_pilot_freeze_manifest_v1.json
+  annotation_schema: reports/step_e/step_e_annotation_schema.json
+  sampling_seed: 20261226
+  run_id: step-e-batches-r1-20261226
+  output_dir: data/processed/seed_step_e/step-e-batches-r1-20261226

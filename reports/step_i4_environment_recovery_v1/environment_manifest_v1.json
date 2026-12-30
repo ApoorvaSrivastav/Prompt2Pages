@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "python": "3.11.18",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "environment": "repository .venv; external uv target executed through approved path",
+  "pyarrow": "26.0.1",
+  "frozen_dependency_definitions": [
+    "pyproject.toml",
+    "requirements.txt",
+    "uv.lock",
+    ".python-version",
+    "docs/repo_navigator.txt"
+  ],
+  "test_results": {
+    "historical_step_i3_verifier": "PASS",
+    "focused_step_i_tests": "24 passed",
+    "full_repository_suite": "304 passed with PYTHONPATH=."
+  },
+  "context_verification": {
+    "recorded_occurrences": 9798,
+    "unique_reference_targets": 682,
+    "unique_source_records": 373,
+    "original_text_hash_matches": 9798,
+    "original_text_hash_mismatches": 0,
+    "normalized_text_hash_matches": 9798,
+    "normalized_text_hash_mismatches": 0,
+    "missing_context_occurrences": 0,
+    "unavailable_source_records": 0,
+    "representative_occurrences": 288,
+    "representative_hash_mismatches": 0
+  },
+  "input_hashes": {
+    "data/lexicon/i3_revised_cluster_review_v1/i3_revised_cluster_assignments_v1.parquet": "def774e4e48436455777d646919918dd18db81afebc2d8dd7074b917d986e8b9",
+    "data/lexicon/i3_revised_corrected_representatives_v1/i3_revised_cluster_representatives_v2_corrected.parquet": "88d07ce062f6b184260847e022744d24d8bf98a9c55a2413cd31159fac270c31",
+    "data/lexicon/i1_processed_records.parquet": "bd91c97dd8b943731cf0d8ae05c5f0d8ebcb6517baaf4a7ad229ae961e54c283",
+    "data/lexicon/i1_1_unrelated_r1_20261229/unrelated_processed_records.parquet": "f1d9a4d31cbbcbc89db3dae635957e9dd7a8d8bccc9e583e283fff91444cc37d"
+  },
+  "output_hashes": {
+    "data/analysis/step_i4_context_verification_v2/context_hash_verification_records_v2.csv": "810b5956e8e1db9dbda4496d096088ef4916532adcbe2b35092c47bde3844d80",
+    "data/analysis/step_i4_context_verification_v2/context_hash_verification_summary_v2.json": "e3adb09b2a66b35f811c42286734bef8deb234c37798423458012070b521239b",
+    "reports/step_i4_context_verification_v2/context_hash_verification_report_v2.md": "d7330126939936c7721df9adf1c440064662f3db819aa553f58d8692007bc708",
+    "scripts/run_step_i4_context_hash_verification_v2.py": "13fa99db1c37bde2c9df783e665eaf1b1c17a2edd7eaef516d648a4a506cdc19"
+  },
+  "frozen_artifacts_modified": false,
+  "evaluation_slice_accessed": false
+}

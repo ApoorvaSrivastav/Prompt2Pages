@@ -1,0 +1,9 @@
+step_e:
+  c5_chunks: data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet
+  c5_manifest: data/manifests/seed-chunking/seed-chunks-c5-r1-20261224.json
+  c3_parents: data/processed/seed-pages/seed-pages-c3-r1-20261224/documents.parquet
+  c3_manifest: data/manifests/seed-ingestion/seed-pages-c3-r1-20261224.json
+  step_d_run: data/processed/seed_step_d/seed-step-d-qwen-r4-20261225
+  step_d_run_id: seed-step-d-qwen-r4-20261225
+  sampling_seed: 20261224
+  output_dir: data/processed/seed_step_e/step-e-pilot-r1-20261225

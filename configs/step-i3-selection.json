@@ -1,0 +1,22 @@
+{
+  "step": "I3",
+  "input_candidate_path": "data/lexicon/lexicon_candidates.parquet",
+  "input_processed_path": "data/lexicon/i1_processed_records.parquet",
+  "expected_hashes": {
+    "data/lexicon/i1_processed_records.parquet": "bd91c97dd8b943731cf0d8ae05c5f0d8ebcb6517baaf4a7ad229ae961e54c283",
+    "data/lexicon/lexicon_candidates.parquet": "0d04fd50e533a24fd6b56c3d107b0b0fa19f05dfffb090f4b6d1ba15832fd61c"
+  },
+  "policy_version": "step-i3-conservative-proposals-v1",
+  "selection_scope": {
+    "include_requires": ["actionable_attack_related", "positive_contrast_a", "positive_contrast_b", "adequate_support_in_both_contrasts"],
+    "low_support_decision": "INSUFFICIENT_SUPPORT",
+    "scores_are_not_combined": true,
+    "human_approval_required": true
+  },
+  "outputs": {
+    "parquet": "data/lexicon/i3_candidate_review.parquet",
+    "csv": "data/lexicon/i3_proposed_candidates.csv",
+    "config_copy": "data/lexicon/i3_selection_config.json",
+    "report": "reports/step_i3_candidate_selection.md"
+  }
+}

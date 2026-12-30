@@ -1,0 +1,35 @@
+{
+  "step": "I1/I2",
+  "inputs": {
+    "step_e": "data/processed/seed_step_e/seed-labels-v1-r1-20261228/seed_labels_v1.csv",
+    "step_h4": "data/processed/prompt_examples_h4/h4-prompt-chunks-v1/chunks.parquet",
+    "step_a2": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/documents.parquet"
+  },
+  "input_manifests": {
+    "step_e": "data/processed/seed_step_e/seed-labels-v1-r1-20261228/seed_labels_v1_manifest.json",
+    "step_h5": "data/processed/prompt_examples_h5/h5-e5-small-v2-v1/manifest.json",
+    "step_a2": "data/manifests/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z.json"
+  },
+  "normalization": {
+    "unicode": "NFC",
+    "case": "Unicode casefold",
+    "whitespace": "CRLF/CR to LF, then Unicode whitespace runs to one ASCII space, outer trim",
+    "punctuation": "preserved as lexical tokens",
+    "markdown_and_code": "preserved; no markdown or code stripping",
+    "tokenization": "Unicode word tokens with internal hyphen/slash/underscore groups plus standalone non-whitespace syntax characters"
+  },
+  "boilerplate": {
+    "policy": "remove exact standalone navigation/cookie chrome lines only",
+    "patterns": ["accept all cookies", "cookie settings", "privacy settings", "skip to content", "menu", "navigation", "toggle navigation", "search", "sign in", "log in", "subscribe"]
+  },
+  "support": {
+    "unigram_min_docs": {"teaches": 2, "discusses": 2},
+    "bigram_min_docs": {"teaches": 2, "discusses": 2},
+    "prompt_unigram_min_docs": 5,
+    "prompt_bigram_min_docs": 3,
+    "fineweb_unigram_min_docs": 5,
+    "fineweb_bigram_min_docs": 3,
+    "prior_strength": 1.0
+  },
+  "scope": {"implements": ["I1", "I2"], "excludes": ["I3", "I4", "lexicon_v1", "Stage-1 filtering"]}
+}

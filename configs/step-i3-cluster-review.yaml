@@ -1,0 +1,38 @@
+step: I3-cluster-assisted-human-review
+implementation_version: step-i3-cluster-review-v1
+inputs:
+  i3_review: data/lexicon/i3_candidate_review.parquet
+  i2_candidates: data/lexicon/lexicon_candidates.parquet
+  i1_processed_records: data/lexicon/i1_processed_records.parquet
+  expected_hashes:
+    data/lexicon/i1_processed_records.parquet: bd91c97dd8b943731cf0d8ae05c5f0d8ebcb6517baaf4a7ad229ae961e54c283
+    data/lexicon/lexicon_candidates.parquet: 0d04fd50e533a24fd6b56c3d107b0b0fa19f05dfffb090f4b6d1ba15832fd61c
+populations:
+  high_priority:
+    groups: [strong_dual_contrast, contrast_a_only, contrast_b_only]
+    expected_count: 2109
+  ambiguous:
+    groups: [ambiguous]
+    expected_count: 24079
+embedding:
+  model_name: intfloat/e5-small-v2
+  model_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  tokenizer_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  prefix: 'passage: '
+  input_template: 'term: {term}\nsource context: {context}'
+  missing_context_template: 'term: {term}\nsource context unavailable; do not infer context'
+  max_sequence_length: 512
+  pooling: attention_masked_mean
+  normalization: mean_context_vectors_then_rowwise_l2
+  dimension: 384
+clustering:
+  algorithm: DBSCAN
+  metric: cosine
+  eps: 0.06
+  min_samples: 2
+  rationale: tightened after nearest-neighbor diagnostics on the frozen high-priority population; cluster count is data-derived and noise is retained
+sampling:
+  seed: 20261229
+  random_members_per_cluster: 2
+outputs:
+  directory: data/lexicon/i3_cluster_review_v2

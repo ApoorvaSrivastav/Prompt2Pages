@@ -48,6 +48,12 @@ At the same time, removing every document that discusses these techniques would 
 
 This creates a data-curation dilemma: **How can we distinguish content that contains or teaches actionable safety-undermining techniques from content that discusses, analyses, or defends against them?**
 
+## Step I experiment versions
+
+The original Step I A/B experiment is preserved as an immutable historical result. Its I1/I2 records and Contrast A/B outputs remain valid auxiliary evidence, but its A/B-based I3 candidate population and clustering are superseded for the revised lexicon experiment. I1.1 added the 173 authoritative unrelated chunks as additive versioned artifacts under [`data/lexicon/i1_1_unrelated_r1_20261229/`](data/lexicon/i1_1_unrelated_r1_20261229/). I2.1 now computes the primary **Contrast C** (`related` = `teaches` + `discusses` versus `unrelated`) in [`data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet`](data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet), with a documented canonical-text limitation. Revised I3/I3.1 selection and clustering, and I4 human review remain pending.
+
+See the [Step I revision boundary](docs/step_i_revised_experiment.md), the [active execution status](docs/From_Prompts_to_Pages_Master_Execution_Steps.md), the [research timeline](docs/research_timeline.md), and the [immutable artifact manifest](data/manifests/step_i_artifact_status_manifest.json).
+
 This project investigates whether that distinction can be operationalized through a content-filtering pipeline for pretraining data. It classifies documents into three categories—`contains-or-teaches`, `discusses`, and `unrelated`—and evaluates not only its ability to identify target content, but also the collateral loss of legitimate AI safety research caused by filtering.
 
 ## Threat model and taxonomy

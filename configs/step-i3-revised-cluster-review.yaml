@@ -1,0 +1,39 @@
+step: I3.1-revised-cluster-assisted-review
+implementation_version: step-i3-revised-cluster-review-v1
+inputs:
+  revised_i3: data/lexicon/i3_revised_candidate_review_v1.parquet
+  revised_i3_manifest: data/lexicon/i3_revised_manifest_v1.json
+  related_contexts: data/lexicon/i1_processed_records.parquet
+  unrelated_contexts: data/lexicon/i1_1_unrelated_r1_20261229/unrelated_processed_records.parquet
+  expected_hashes:
+    revised_i3: 3918eb17e4b91df841a96c8c2d8ff709e200eeed0a48392cc2932c9d09127ac4
+    related_contexts: bd91c97dd8b943731cf0d8ae05c5f0d8ebcb6517baaf4a7ad229ae961e54c283
+    unrelated_contexts: f1d9a4d31cbbcbc89db3dae635957e9dd7a8d8bccc9e583e283fff91444cc37d
+  eligible_groups: [C_SUPPORTED, C_B_SUPPORTED, C_A_SUPPORTED, C_A_B_SUPPORTED]
+  ineligible_groups: [A_ONLY, B_ONLY, AMBIGUOUS_OR_CONFLICTING, NEGATIVE_OR_NON_DISCRIMINATIVE, LOW_SUPPORT]
+population:
+  expected_count: 1633
+  rationale: C-primary groups only; A/B-only, ambiguous/conflicting, negative, and low-support groups remain outside the priority clustering pool
+embedding:
+  model_name: intfloat/e5-small-v2
+  model_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  tokenizer_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  prefix: 'passage: '
+  input_template: 'term: {term}\nsource context: {context}'
+  missing_context_template: 'term: {term}\nsource context unavailable; do not infer context'
+  max_sequence_length: 512
+  pooling: attention_masked_mean
+  normalization: mean_context_vectors_then_rowwise_l2
+  dimension: 384
+clustering:
+  algorithm: DBSCAN
+  metric: cosine
+  eps: 0.06
+  min_samples: 2
+  algorithm_implementation: brute
+  rationale: existing frozen I3 clustering baseline; no evaluation-based tuning
+sampling:
+  seed: 20261229
+  random_members_per_cluster: 2
+outputs:
+  directory: data/lexicon/i3_revised_cluster_review_v1

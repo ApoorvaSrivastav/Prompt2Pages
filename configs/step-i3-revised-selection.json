@@ -1,0 +1,42 @@
+{
+  "step": "I3",
+  "policy_version": "step-i3-revised-c-primary-v1",
+  "input_candidate_path": "data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet",
+  "expected_input_sha256": "92231780e04dee6dfa4f0a811f71a5336db944fa3a69f6f48716790e1e466c71",
+  "classification": {
+    "primary_contrast": "C",
+    "auxiliary_contrasts": ["A", "B"],
+    "positive_score_rule": "score > 0",
+    "new_numeric_cutoffs": false,
+    "scores_combined": false,
+    "human_review_required": true
+  },
+  "outputs": {
+    "parquet": "data/lexicon/i3_revised_candidate_review_v1.parquet",
+    "csv": "data/lexicon/i3_revised_candidate_review_v1.csv",
+    "config_copy": "data/lexicon/i3_revised_selection_config_v1.json",
+    "report": "reports/step_i3_revised_candidate_selection_v1.md",
+    "reconciliation_report": "reports/step_i3_revised_candidate_reconciliation_v1.md",
+    "manifest": "data/lexicon/i3_revised_manifest_v1.json"
+  },
+  "input_artifacts": {
+    "contrast_c_candidate_table": {
+      "path": "data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet",
+      "sha256": "92231780e04dee6dfa4f0a811f71a5336db944fa3a69f6f48716790e1e466c71",
+      "configuration_version": "step-i2-contrast-c-v1"
+    },
+    "contrast_c_manifest": {
+      "path": "data/lexicon/i2_contrast_c_manifest_v1.json",
+      "sha256": "c5160bafb4a2a2fb4d104812b334c3fb6b63c7d7613881b2a8ce36df1fe86a69"
+    },
+    "original_i2_candidate_table": {
+      "path": "data/lexicon/lexicon_candidates.parquet",
+      "sha256": "0d04fd50e533a24fd6b56c3d107b0b0fa19f05dfffb090f4b6d1ba15832fd61c",
+      "configuration_version": "step-i1-i2-v1"
+    },
+    "original_i3_review": {
+      "path": "data/lexicon/i3_candidate_review.parquet",
+      "sha256": "219c7fb6c5f72eadd376eb7e0369ed09b2d766f10ce4b95a074b34f03bb0c9f7"
+    }
+  }
+}

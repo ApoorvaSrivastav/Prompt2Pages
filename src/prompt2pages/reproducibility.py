@@ -101,3 +101,49 @@ def set_random_seed(seed: int) -> None:
     except ImportError:
         return
     np.random.seed(seed)
+
+
+def inclusion_probability(population_size: int, proposed_sample_size: int) -> float:
+    """Return the proposed within-stratum inclusion probability.
+
+    This helper only validates design arithmetic.  It never draws or selects
+    records.  A proposed census is represented by ``pi = 1.0``.
+    """
+    if (not isinstance(population_size, int) or isinstance(population_size, bool)
+            or population_size <= 0):
+        raise ValueError("population_size must be a positive integer")
+    if (not isinstance(proposed_sample_size, int) or isinstance(proposed_sample_size, bool)
+            or proposed_sample_size < 0 or proposed_sample_size > population_size):
+        raise ValueError("proposed_sample_size must be an integer in [0, population_size]")
+    return proposed_sample_size / population_size
+
+
+def validate_stratified_allocation(
+    strata: list[tuple[str, int, int]],
+) -> dict[str, Any]:
+    """Validate proposed stratum sizes and return design-only allocation totals.
+
+    ``strata`` contains ``(stratum_id, population_size, proposed_sample_size)``.
+    The function validates inclusion probabilities but deliberately does not
+    generate IDs, select rows, or create a sample manifest.
+    """
+    seen: set[str] = set()
+    total_population = 0
+    total_proposed = 0
+    probabilities: dict[str, float] = {}
+    for stratum_id, population_size, proposed_sample_size in strata:
+        if not isinstance(stratum_id, str) or not stratum_id:
+            raise ValueError("stratum_id must be a non-empty string")
+        if stratum_id in seen:
+            raise ValueError(f"duplicate stratum_id: {stratum_id}")
+        seen.add(stratum_id)
+        probabilities[stratum_id] = inclusion_probability(population_size, proposed_sample_size)
+        total_population += population_size
+        total_proposed += proposed_sample_size
+    return {
+        "strata_count": len(strata),
+        "total_stratum_population": total_population,
+        "total_proposed_sample_size": total_proposed,
+        "inclusion_probabilities": probabilities,
+        "valid": True,
+    }

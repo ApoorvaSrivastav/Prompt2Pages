@@ -1,0 +1,24 @@
+{
+  "step": "I1.1",
+  "experiment_version": "revised_step_i1_1_unrelated",
+  "inputs": {
+    "step_e_final_master": "data/processed/seed_step_e/step_e_final_master_labels_550.csv",
+    "step_c_chunks": "data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet",
+    "step_e_lineage_manifest": "data/embeddings/step_f6_f7/step_f6_f7_manifest.json",
+    "base_i1_configuration": "configs/step-i1-i2.json",
+    "base_i1_implementation": "src/prompt2pages/data/step_i.py",
+    "status_manifest": "data/manifests/step_i_artifact_status_manifest.json"
+  },
+  "outputs": {
+    "directory": "data/lexicon/i1_1_unrelated_r1_20261229",
+    "records": "data/lexicon/i1_1_unrelated_r1_20261229/unrelated_processed_records.parquet",
+    "terms": "data/lexicon/i1_1_unrelated_r1_20261229/unrelated_term_counts.parquet",
+    "manifest": "data/lexicon/i1_1_unrelated_r1_20261229/manifest.json",
+    "report": "data/lexicon/i1_1_unrelated_r1_20261229/reconciliation_report.md"
+  },
+  "selection": {
+    "label": "unrelated",
+    "expected_chunks": 173,
+    "sampling": "all rows with final human label unrelated; deterministic chunk_id sort"
+  }
+}

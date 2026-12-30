@@ -1,0 +1,42 @@
+{
+  "step": "I2.1",
+  "experiment_version": "revised_step_i2_contrast_c_v1",
+  "inputs": {
+    "original_i1_records": "data/lexicon/i1_processed_records.parquet",
+    "original_i2_candidates": "data/lexicon/lexicon_candidates.parquet",
+    "i1_1_unrelated_records": "data/lexicon/i1_1_unrelated_r1_20261229/unrelated_processed_records.parquet",
+    "i1_1_unrelated_term_counts": "data/lexicon/i1_1_unrelated_r1_20261229/unrelated_term_counts.parquet",
+    "step_e_final_master_labels": "data/processed/seed_step_e/step_e_final_master_labels_550.csv",
+    "step_c_chunks": "data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet",
+    "i1_processing_config": "data/lexicon/i1_processing_config.json",
+    "i1_input_manifest": "data/lexicon/i1_input_manifest.json",
+    "i1_1_manifest": "data/lexicon/i1_1_unrelated_r1_20261229/manifest.json",
+    "historical_status_manifest": "data/manifests/step_i_artifact_status_manifest.json",
+    "step_i_specification": "docs/From_Prompts_to_Pages_Step_I_Lexicon_Construction.md"
+  },
+  "estimator": {
+    "name": "weighted_log_odds_z_score_monroe_dirichlet_v1",
+    "prior_strength": 1.0,
+    "formula": "alpha_t = prior_strength * pooled_count / pooled_total; delta = log((count_related + alpha_t) / (total_related + prior_strength - alpha_t)) - log((count_unrelated + alpha_t) / (total_unrelated + prior_strength - alpha_t)); z = delta / sqrt(1/(count_related + alpha_t) + 1/(count_unrelated + alpha_t))",
+    "score_statistic": "z",
+    "zero_count_policy": "finite score only when both classes meet minimum parent-document support; otherwise score is null with explicit insufficient-support reason"
+  },
+  "support": {
+    "related_min_parent_documents": {"unigram": 2, "bigram": 2},
+    "unrelated_min_parent_documents": {"unigram": 2, "bigram": 2},
+    "rule_source": "reused Step I labeled-seed support threshold of 2 parent documents for teaches/discusses; applied symmetrically to the same human-labelled seed class family for unrelated",
+    "support_unit": "distinct parent_document_id values; chunk support is reported separately"
+  },
+  "scope": {
+    "positive": "related = teaches + discusses",
+    "negative": "unrelated",
+    "excludes": ["Step H prompt examples", "FineWeb background", "50k evaluation slice", "revised I3", "clustering", "human review", "lexicon freeze"]
+  },
+  "outputs": {
+    "candidate_table": "data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet",
+    "manifest": "data/lexicon/i2_contrast_c_manifest_v1.json",
+    "configuration_copy": "data/lexicon/i2_contrast_c_configuration_v1.json",
+    "input_reconciliation": "reports/step_i_contrast_c_input_reconciliation.md",
+    "audit_report": "reports/step_i_contrast_c_audit.md"
+  }
+}

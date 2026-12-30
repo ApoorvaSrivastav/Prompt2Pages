@@ -1,0 +1,32 @@
+step: I3.1-corrected-representative-selection
+implementation_version: step-i3-corrected-representatives-v1
+inputs:
+  assignments: data/lexicon/i3_revised_cluster_review_v1/i3_revised_cluster_assignments_v1.parquet
+  embeddings: data/lexicon/i3_revised_cluster_review_v1/i3_revised_candidate_embeddings_v1.npy
+  metadata: data/lexicon/i3_revised_cluster_review_v1/i3_revised_cluster_metadata_v1.parquet
+  original_representatives: data/lexicon/i3_revised_cluster_review_v1/i3_revised_cluster_representatives_v1.csv
+  expected_hashes:
+    assignments: def774e4e48436455777d646919918dd18db81afebc2d8dd7074b917d986e8b9
+    embeddings: 4eb12b74aacaaae4b9810c6576e2a24e083240dadea2cbe513768f5a06b216ca
+    metadata: 974121899e54d471c1433da9a88e40b65b6483966b66292f230532f7779114b5
+    original_representatives: a9dce072ab6206aae0b68ded884c00beea5b2dd6a36b84731de295e091e7ebb8
+selection:
+  score_field: contrast_c_score
+  score_direction: descending
+  equal_score_tie_break: stable_candidate_id_descending
+  missing_or_non_finite_c_score: validation_failure
+  use_a_score: false
+  use_b_score: false
+  use_support_as_tie_break: false
+  roles_in_order: [medoid, highest_score, random, boundary]
+  representatives_per_cluster: 6
+  score_leaders_per_cluster: 2
+  random_members_per_cluster: 2
+  overlap_handling: next_eligible_candidate_under_same_role_rule
+  centroid_semantics: existing_normalized_cluster_mean
+  boundary_semantics: farthest_from_existing_normalized_cluster_mean
+sampling:
+  seed: 20261229
+outputs:
+  directory: data/lexicon/i3_revised_corrected_representatives_v1
+evaluation_slice_accessed: false

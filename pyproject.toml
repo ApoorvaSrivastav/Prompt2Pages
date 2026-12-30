@@ -6,7 +6,9 @@ dependencies = [
     "datasets>=5.2.0",
     "huggingface-hub>=2.7.0",
     "inspect-ai>=0.3.297",
+    "matplotlib>=3.10.0",
     "numpy>=2.4.6",
+    "openpyxl>=3.1.5",
     "ollama>=0.6.5",
     "pandas>=3.1.2",
     "pyarrow>=26.0.1",
@@ -18,6 +20,7 @@ dependencies = [
     "torch>=2.15.0",
     "tqdm>=4.70.2",
     "transformers>=5.27.1",
+    "umap-learn>=0.6.1",
 ]
 
 [project.scripts]
@@ -31,6 +34,10 @@ run-seed-embedding-audit = "prompt2pages.data.seed_embedding_audit:main"
 run-seed-duplicate-classification = "prompt2pages.data.seed_duplicate_classification:main"
 run-seed-step-d = "prompt2pages.data.seed_step_d:main"
 screen-seed-chunks = "prompt2pages.data.seed_step_d_v2:main"
+run-seed-step-e = "prompt2pages.data.seed_step_e:main"
+run-seed-step-e-batches = "prompt2pages.data.seed_step_e_batches:main"
+run-step-f-selection = "prompt2pages.data.step_f_selection:main"
+run-step-f-embeddings = "prompt2pages.data.step_f_embeddings:main"
 
 [build-system]
 requires = ["hatchling"]

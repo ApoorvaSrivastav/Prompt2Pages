@@ -1,0 +1,54 @@
+embedding:
+  model_name: intfloat/e5-small-v2
+  # Resolved Hugging Face commit used by the F3 run; do not replace with main.
+  model_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  tokenizer_name: intfloat/e5-small-v2
+  tokenizer_revision: ffb93f3bd4047442299a41ebb6fa998a38507c52
+  prefix: "passage:"
+  max_sequence_length: 512
+  pooling: attention_masked_mean
+  normalize_embeddings: true
+  output_dtype: float32
+
+selection:
+  eligible_labels:
+    - teaches
+    - discusses
+  annotation_field: human_label
+  chunk_id_field: chunk_id
+  annotation_is_subset: true
+
+reproducibility:
+  seed: 42
+  deterministic: true
+
+# F2 input/output paths. These are kept separate from model configuration and
+# annotation-selection policy above.
+inputs:
+  chunks: data/processed/seed_chunks/seed-chunks-c5-r1-20261224/chunks.parquet
+  chunks_manifest: data/manifests/seed-chunking/seed-chunks-c5-r1-20261224.json
+  annotations: data/processed/seed_step_e/step_e_final_master_labels_550.csv
+  annotations_manifest: data/processed/seed_step_e/seed-labels-v1-r1-20261228/seed_labels_v1_manifest.json
+  evaluation_documents: data/processed/fineweb-eval-50k-a3-20261222T165502Z/documents.parquet
+  prompt_example_sources:
+    - WildJailbreak
+    - allenai/wildjailbreak
+    - JailbreakBench
+    - JailbreakBench/JBB-Behaviors
+
+outputs:
+  directory: data/processed/step_f
+  eligible_chunks: data/processed/step_f/eligible_seed_chunks.parquet
+  selection_report: data/processed/step_f/step_f_selection_report.json
+  selection_manifest: data/processed/step_f/step_f_selection_manifest.json
+
+f3:
+  input: data/processed/step_f/eligible_seed_chunks.parquet
+  input_manifest: data/processed/step_f/step_f_selection_manifest.json
+  output_directory: data/embeddings/step_f
+  embeddings: data/embeddings/step_f/seed_chunks_e5_small_v2.npy
+  index: data/embeddings/step_f/seed_embedding_index.parquet
+  run_metadata: data/embeddings/step_f/seed_embedding_run.json
+  manifest: data/embeddings/step_f/seed_embedding_manifest.json
+  batch_size: 32
+  device: auto

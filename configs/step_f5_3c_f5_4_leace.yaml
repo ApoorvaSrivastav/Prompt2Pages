@@ -1,0 +1,22 @@
+step: F5.3c-F5.4
+seed: 42
+outer_folds: 5
+inner_folds: 4
+positive_label: teaches
+c_values: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+bootstrap_replicates: 2000
+shuffle_seeds: [101, 202, 303, 404, 505, 606, 707, 808, 909, 1001, 1102, 1203, 1304, 1405, 1506, 1607, 1708, 1809, 1910, 2011]
+leace:
+  implementation: project.closed_form_leace
+  version: "1.0.0"
+  covariance_ddof: 0
+  pinv_rcond: 1.0e-10
+  preserve_global_mean: true
+inputs:
+  embeddings: data/embeddings/step_f/seed_chunks_e5_small_v2.npy
+  index: data/embeddings/step_f/seed_embedding_index.parquet
+  manifest: data/embeddings/step_f/seed_embedding_manifest.json
+  authoritative_chunks: data/processed/step_f/eligible_seed_chunks.parquet
+  f5_3_folds: data/analysis/step_f5_3/fold_assignments.parquet
+outputs:
+  directory: data/analysis/step_f5_3c_f5_4
