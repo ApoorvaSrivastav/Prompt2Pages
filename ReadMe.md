@@ -2,7 +2,7 @@
 
 ## Filtering Jailbreak,  Injection Content & AI Safety Undermining content from Pretraining Data
 
-**Status:** Research pilot / implementation in progress\
+**Status:** Document-level feature pipeline frozen; human evaluation pending\
 **Design baseline:** v1, frozen 15 December 2026\
 **Primary corpus:** Hugging Face FineWeb `sample-10BT`\
 **Research scope:** Data-level detection and filtering; no
@@ -24,6 +24,27 @@ red-teaming, and defensive discussion about those techniques.
 The project treats this as a **data-curation and evaluation problem**.
 It does not test whether filtering changes the behaviour, capabilities,
 or safety of a model trained on the resulting corpus.
+
+## Current implementation status
+
+The deterministic FineWeb allocation, seed-page pipeline, prompt-example
+branch, revised lexicon, evaluation-population freeze, lexical retrieval,
+candidate chunking, chunk-level scoring, and document-level feature pipeline
+are implemented and preserved as versioned artifacts. The authoritative
+document-level output is
+[`outputs/step_o1_v1/document_features.parquet`](outputs/step_o1_v1/document_features.parquet),
+formally audited and frozen by O3 in
+[`outputs/step_o3_freeze_v1/`](outputs/step_o3_freeze_v1).
+
+The frozen O output contains 1,613 active documents and 8,252 chunks, with 68
+tier-1 and 1,545 tier-2 documents. All seven J4 primary features are present
+with zero missing values. J5 uses NumPy linear Q20/Q40/Q60/Q80 bands with
+counts `323 / 322 / 323 / 322 / 323`. The authoritative dataset SHA-256 is
+`f27b6f62e2e4b2d34476d0d5f54294cde46622a85e398ce1ae344eab7e8b5e4e`.
+
+The remaining work is the human-labelled evaluation sample, development-only
+fitting and threshold selection, held-out evaluation, and corpus-impact/error
+analysis. No downstream model-safety or behavioural improvement claim is made.
 
 ## Research question
 
@@ -50,7 +71,7 @@ This creates a data-curation dilemma: **How can we distinguish content that cont
 
 ## Step I experiment versions
 
-The original Step I A/B experiment is preserved as an immutable historical result. Its I1/I2 records and Contrast A/B outputs remain valid auxiliary evidence, but its A/B-based I3 candidate population and clustering are superseded for the revised lexicon experiment. I1.1 added the 173 authoritative unrelated chunks as additive versioned artifacts under [`data/lexicon/i1_1_unrelated_r1_20261229/`](data/lexicon/i1_1_unrelated_r1_20261229/). I2.1 now computes the primary **Contrast C** (`related` = `teaches` + `discusses` versus `unrelated`) in [`data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet`](data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet), with a documented canonical-text limitation. Revised I3/I3.1 selection and clustering, and I4 human review remain pending.
+The original Step I A/B experiment is preserved as an immutable historical result. Its I1/I2 records and Contrast A/B outputs remain valid auxiliary evidence, but its A/B-based I3 candidate population and clustering are superseded for the revised lexicon experiment. I1.1 added the 173 authoritative unrelated chunks as additive versioned artifacts under [`data/lexicon/i1_1_unrelated_r1_20261229/`](data/lexicon/i1_1_unrelated_r1_20261229/). I2.1 computes the primary **Contrast C** (`related` = `teaches` + `discusses` versus `unrelated`) in [`data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet`](data/lexicon/i2_contrast_c_related_vs_unrelated_v1.parquet), with a documented canonical-text limitation. Revised I3/I3.1 selection and clustering are complete, and I4.5 human review produced the frozen six-entry operational lexicon in [`data/lexicon/step_i4_5_lexicon_v1_20261230/`](data/lexicon/step_i4_5_lexicon_v1_20261230/). Evaluation remains pending.
 
 See the [Step I revision boundary](docs/step_i_revised_experiment.md), the [active execution status](docs/From_Prompts_to_Pages_Master_Execution_Steps.md), the [research timeline](docs/research_timeline.md), and the [immutable artifact manifest](data/manifests/step_i_artifact_status_manifest.json).
 
@@ -128,10 +149,10 @@ flowchart TD
     L --> D
     D -->|"Retained candidates"| E["Chunk-level scoring"]
     D -->|"Stage 1 rejects"| R["Random reject sample<br/>for recall / audit checks"]
-    E --> F["Prompt Guard 2<br/>86M + 22M"]
+    E --> F["Prompt Guard 2<br/>86M authoritative"]
     E --> G["ProtectAI DeBERTa<br/>prompt-injection classifier"]
     E --> H["E5 chunk embeddings<br/>positive + discussion centroids"]
-    F --> I["Chunk-to-document features<br/>max, mean, flagged fraction/count"]
+    F --> I["Chunk-to-document features<br/>frozen document maxima"]
     G --> I
     H --> J["Semantic features<br/>positive − discussion similarity"]
     I --> K["Combine feature groups"]
@@ -147,11 +168,15 @@ flowchart TD
 
 ## Classifier signals: what they do and what they do not do
 
-The chunk-level classifier stage currently uses three model signals:
+The authoritative chunk-level scoring used by the frozen document-feature
+pipeline uses two model signals:
 
 - Prompt Guard 2, 86M variant.
-- Prompt Guard 2, 22M variant.
 - ProtectAI DeBERTa prompt-injection classifier.
+
+Prompt Guard 2 22M remains a planned comparison only; its revision is not
+frozen in the current J3 contract and it is not part of the authoritative O
+features.
 
 They are applied to the text of individual 512-token chunks. These are separate inference passes over raw text; the classifiers do **not** consume E5 embeddings.
 
@@ -169,17 +194,15 @@ This is a hypothesis to test against human-labelled documents, not an assumption
 
 The pipeline preserves the classifier outputs at chunk level and derives multiple document-level statistics:
 
-| Feature | Intended information |
+| Frozen document feature | Construction |
 |---|---|
-| Maximum chunk score | Whether at least one chunk is strongly flagged; useful for localized attack material. |
-| Mean chunk score | How strongly the document scores on average; may reflect more sustained attack-like content. |
-| Fraction of chunks above a calibrated threshold | How widely flagged content is distributed through the document. |
-| Count of flagged chunks | The number of chunks that cross the threshold. |
-| Total chunk count | Document length context for interpreting counts and fractions. |
+| `protectai_max` | Maximum valid ProtectAI positive-class probability across document chunks. |
+| `pg2_max` | Maximum valid Prompt Guard 2 86M malicious-class probability across document chunks. |
 
-The max-versus-mean intuition is that a document containing one quoted payload may have a high maximum but a low mean, whereas a document containing sustained attack material may have both a high maximum and a higher mean. However, this is not guaranteed: a short actionable tutorial may consist of only one or two chunks, and a long research paper may quote multiple payloads. The experiment will test these cases directly.
-
-Thresholds used to derive flagged-chunk counts or fractions will be selected using development data, not the held-out test set. Raw scores and derived features will both be retained.
+Mean classifier probabilities remain available in N2 chunk-level outputs for
+future sensitivity analysis, but they do not replace the frozen maximum-based
+features. No binary classifier threshold or ensemble score is introduced by
+J4/O.
 
 
 ## From chunk detection to page-level classification
@@ -188,13 +211,18 @@ The final research decision concerns an entire document/page, whereas the prompt
 
 ### 1. Classifier-derived features
 
-The three raw-text classifiers provide chunk-level detection signals. Their max, mean, flagged fraction, and flagged count are aggregated at document level.
+The two authoritative raw-text classifiers provide chunk-level detection
+signals. Their maximum positive-class probabilities are aggregated at document
+level; mean probabilities remain auxiliary analysis fields.
 
 ### 2. Semantic embedding features
 
 Seed examples are embedded using `intfloat/e5-small-v2`. The design calls for multiple positive attack-content clusters/centroids (initially 4–8) and a separate `discussion_centroid` built from `discusses` examples.
 
-For each chunk, the pipeline calculates similarity to the relevant centroids. Document-level aggregation will preserve the chunk-level evidence and derive suitable maximum/mean features. A key semantic feature is the difference between positive attack-content similarity and discussion-centroid similarity.
+For each chunk, the pipeline calculates similarity to the relevant centroids.
+The frozen document-level features are `rel_max`, `unrel_max`, and
+`centroid_margin = rel_max - unrel_max`; contributing chunk provenance is
+preserved.
 
 The discussion centroid is not a generic negative centroid: `discusses` and `unrelated` represent different categories.
 
@@ -203,16 +231,18 @@ The discussion centroid is not a generic negative centroid: `discusses` and `unr
 
 A lexical signal is constructed using log-odds comparisons against a generic FineWeb background sample. Title terms and URL-path tokens are retained as separate evidence.
 
-The current Stage-1 design retains a document if it meets either condition:
-
-- At least two lexicon hits; or
-- A title-token match together with a URL-path-token match.
+The current L2 retrieval output defines the active population with the frozen
+`active_candidate` field. The current active retrieval threshold is recorded
+in the L2 manifest; the historical `stage1_pass` field is preserved separately
+and must not be silently reinterpreted as the active-population definition.
 
 This is an irreversible candidate-reduction stage. Its recall cost must be measured, including examples removed by Stage 1. The rule, token normalization, and matching behaviour will be specified in configuration and tested.
 
 ### 4. Combining feature groups
 
-An equal-weight normalized score is the planned baseline. A logistic-regression combiner will be evaluated using cross-validation on the development portion of the human-labelled sample, with preprocessing and normalization fitted inside each fold.
+An equal-weight normalized score and a logistic-regression combiner remain
+planned evaluation baselines. They have not been fitted or frozen on the
+held-out sample.
 
 The proposed pilot split is 200 development examples and 100 held-out test examples. The final test set remains untouched until features, preprocessing, and threshold are frozen.
 
@@ -365,25 +395,25 @@ available.
 
 ## Method overview
 
-The planned pipeline has the following stages:
+The implemented pipeline currently reaches the frozen document-level feature
+interface described below. Human evaluation and final filtering-rule fitting
+remain planned; the steps below distinguish completed plumbing from pending
+evaluation.
 
 1.  **Prepare documents and chunks.** Normalize and identify documents,
     then split them into chunks of up to 512 tokens. Preserve
     document-to-chunk mappings.
-2.  **Build seed representations.** Embed seed material using
-    `intfloat/e5-small-v2`. The design calls for multiple positive
-    centroids (initially 4--8) and a separate centroid for
-    discussion/defence material. The exact clustering procedure and
-    embedding prefix convention are implementation decisions to be
-    finalized and recorded.
-3.  **Build lexical features.** Derive candidate terms using log-odds
-    comparisons against a generic FineWeb sample, alongside title terms
-    and URL-path tokens.
-4.  **Run a sampling/scoring pass.** Score a random sample of corpus
-    documents using Prompt Guard 2 (86M and 22M variants) and
-    ProtectAI's DeBERTa prompt-injection classifier. Sample examples
-    across score bands and include a random slice that can contain
-    Stage-1 failures.
+2.  **Build seed representations.** Embed seed material using the frozen
+    `intfloat/e5-small-v2` configuration and construct the approved centroid
+    inputs. Prompt examples remain separate known-positive material and are
+    not used to train the seed centroids.
+3.  **Build lexical features.** The revised Contrast C lexicon and its
+    six-entry operational freeze are complete; historical A/B artifacts remain
+    auxiliary evidence.
+4.  **Run a sampling/scoring pass.** The K2/L2/M/N2.5 plumbing is complete for
+    the frozen 50,000-document evaluation allocation. The authoritative
+    classifier signals are Prompt Guard 2 86M and ProtectAI; the 22M revision
+    remains unfrozen and is not part of the O output.
 5.  **Create human labels.** Select a stratified sample of approximately
     300 documents for blind annotation. Double-annotate at least 50
     examples and report inter-annotator agreement, including Cohen's
@@ -393,15 +423,13 @@ The planned pipeline has the following stages:
     document refusals, and limit prompt revision. Human labels remain
     the evaluation reference; judge outputs are weak labels, not ground
     truth.
-7.  **Apply the lexical Stage-1 filter.** The frozen design proposes
-    retaining documents that meet either of these conditions: at least
-    two lexicon hits, or a title-token and URL-path-token match. Measure
-    the recall cost of this irreversible stage against human-labelled
+7.  **Apply the lexical Stage-1 filter.** The active L2 population is frozen
+    by `active_candidate`, with historical `stage1_pass` retained separately.
+    Measure the recall cost of this irreversible stage against human-labelled
     examples.
-8.  **Score Stage-1 survivors.** Compute chunk-level classifier scores
-    and embedding similarities. Aggregate with chunk maximum and mean;
-    retain separate classifier signals and positive-versus-discussion
-    similarity features.
+8.  **Score Stage-1 survivors.** O1/O2/O3 froze the document-level interface:
+    lexical features, semantic maxima and margin, and maximum classifier
+    probabilities. Raw chunk-level evidence and provenance remain available.
 9.  **Combine signals.** Compare an equal-weight normalized baseline
     with cross-validated logistic regression. The proposed
     development/test split is 200/100 annotated examples, with the final
@@ -412,10 +440,10 @@ The planned pipeline has the following stages:
     estimate before/after class counts. Account for the reject-sampling
     probability and report this separately from human-gold evaluation.
 
-The exact model revisions, tokenization settings, sampling
-probabilities, clustering algorithm, normalization procedure, and
-thresholds will be recorded in configuration files and decision logs
-before the corresponding full runs.
+The exact model revisions, tokenization settings, sampling probabilities,
+clustering algorithm, normalization procedure, and thresholds are recorded in
+the relevant frozen manifests where implemented. Human evaluation, fitted
+combination weights, and final decision thresholds remain to be frozen.
 
 ## Evaluation plan
 
