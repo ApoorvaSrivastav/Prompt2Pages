@@ -1,0 +1,40 @@
+{
+  "coverage": {
+    "embedding_failed_chunk_count": {
+      "expected": 1613,
+      "matches": 1613,
+      "observed": 1613
+    },
+    "embedding_successful_chunk_count": {
+      "expected": 1613,
+      "matches": 1613,
+      "observed": 1613
+    },
+    "pg2_failed_chunk_count": {
+      "expected": 1613,
+      "matches": 1613,
+      "observed": 1613
+    },
+    "pg2_successful_chunk_count": {
+      "expected": 1613,
+      "matches": 1613,
+      "observed": 1613
+    },
+    "protectai_failed_chunk_count": {
+      "expected": 1613,
+      "matches": 1613,
+      "observed": 1613
+    },
+    "protectai_successful_chunk_count": {
+      "expected": 1613,
+      "matches": 1613,
+      "observed": 1613
+    },
+    "total_original_chunk_count": {
+      "expected": 1613,
+      "matches": 1613,
+      "observed": 1613
+    }
+  },
+  "status": "PASS"
+}

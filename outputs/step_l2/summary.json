@@ -1,0 +1,14 @@
+{
+  "active_candidates": 1613,
+  "active_percent": 3.226,
+  "active_rejections": 48387,
+  "all_documents": 50000,
+  "candidate_tiers": 1613,
+  "exactly_one_hit": 1545,
+  "historical_candidates": 68,
+  "historical_rejections": 49932,
+  "tier_1": 68,
+  "tier_2": 1545,
+  "two_or_more_hits": 68,
+  "zero_hits": 48387
+}

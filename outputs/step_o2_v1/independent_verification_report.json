@@ -1,0 +1,119 @@
+{
+  "deterministic": true,
+  "feature_comparison": {
+    "centroid_margin": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    },
+    "lex_hits": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": "exact"
+    },
+    "lex_score": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": "exact"
+    },
+    "pg2_max": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    },
+    "protectai_max": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    },
+    "rel_max": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    },
+    "unrel_max": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    }
+  },
+  "j5": {
+    "assignment_population": 1613,
+    "band_counts": {
+      "B1_LOWEST": 323,
+      "B2_LOW": 322,
+      "B3_MIDDLE": 323,
+      "B4_HIGH": 322,
+      "B5_HIGHEST": 323
+    },
+    "band_matches": 1613,
+    "band_mismatches": 0,
+    "boundaries": {
+      "centroid_margin": [
+        -0.003871941566467285,
+        -0.0011653423309326166,
+        0.001312041282653808,
+        0.00405329465866089
+      ]
+    },
+    "boundary_differences": {
+      "Q20": 0.0,
+      "Q40": 0.0,
+      "Q60": 0.0,
+      "Q80": 0.0
+    },
+    "expected_band_counts": {
+      "B1_LOWEST": 323,
+      "B2_LOW": 322,
+      "B3_MIDDLE": 323,
+      "B4_HIGH": 322,
+      "B5_HIGHEST": 323
+    },
+    "method": "numpy linear quantiles over valid centroid_margin rows; inclusive upper boundaries; ties remain together",
+    "o1_boundaries": {
+      "Q20": -0.003871941566467285,
+      "Q40": -0.0011653423309326166,
+      "Q60": 0.001312041282653808,
+      "Q80": 0.00405329465866089
+    }
+  },
+  "population": {
+    "active_documents": 1613,
+    "chunks": 8252,
+    "o1_document_count": 1613,
+    "rejected_documents": 0,
+    "tiers": {
+      "tier_1": 68,
+      "tier_2": 1545
+    }
+  },
+  "status": "PASS"
+}

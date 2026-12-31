@@ -1,0 +1,128 @@
+{
+  "counts": {
+    "active_candidates": 1613,
+    "active_percent": 3.226,
+    "active_rejections": 48387,
+    "all_documents": 50000,
+    "candidate_tiers": 1613,
+    "exactly_one_hit": 1545,
+    "historical_candidates": 68,
+    "historical_rejections": 49932,
+    "tier_1": 68,
+    "tier_2": 1545,
+    "two_or_more_hits": 68,
+    "zero_hits": 48387
+  },
+  "git_commit": "aa3dfc1678fe349ea7413861af7fea1529622544",
+  "input_count": 50000,
+  "inputs_sha256": {
+    "data/analysis/experiment1_50k_lexicon_lookup_v1_20261231/experiment1_50k_candidates.parquet": "4b4c17333d6b91b1aeeea350f8601c9a0bbfa92420254ff590cb9f6b42745a20",
+    "data/analysis/experiment1_50k_lexicon_lookup_v1_20261231/experiment1_50k_failures.parquet": "0a46a008026ff9b5b2b7e8664902eafb0483f8c8d057932061f9b381c17ba3ad",
+    "data/analysis/experiment1_50k_lexicon_lookup_v1_20261231/experiment1_50k_rejected.parquet": "7a261827c50d3bb681d4b0646d1905536b174304f27c1bf390b7fffc73c2dca2",
+    "data/analysis/experiment1_50k_lexicon_lookup_v1_20261231/experiment1_50k_results.parquet": "d45fdefad733dc4e6f3fb53a5dd46471b302819b9068e5f2ed8003f24d5d1a1a",
+    "data/analysis/experiment1_50k_lexicon_lookup_v1_20261231/experiment1_run_manifest.json": "f5b872f1d0c356c3436c4ed78b8f60a5e06388f3639d0f1fe4cfcf1a39699f0c",
+    "data/analysis/experiment1_50k_lexicon_lookup_v1_20261231/experiment1_summary.json": "bdc3bc2175dec8a8916c1bf12c7062256f56076d7c0c708c1e762ea139481d50",
+    "data/analysis/experiment1_50k_lexicon_lookup_v1_20261231/experiment1_verification_report.json": "74395c1ca941bc00ef674188a539435f3945698fd9a32f486103c0f3eb2be00c",
+    "data/lexicon/step_i4_5_lexicon_v1_20261230/lexicon_manifest_v1.json": "d4eff6f2ccf75e8a258f4c8fdbee6595ece80d49d411b7adaae17a3c72d2b1d9",
+    "data/lexicon/step_i4_5_lexicon_v1_20261230/lexicon_metadata_v1.json": "03a7cb569918b27e379f5f0380cb5d06027f3f73435f9334e8a0199ae5052341",
+    "data/lexicon/step_i4_5_lexicon_v1_20261230/lexicon_v1.parquet": "f4db9e7f4daaadb84dc11bd8544f9f7c45c39424e875314ec02b6d1a0895d294",
+    "data/processed/fineweb-eval-50k-a3-20261222T165502Z/documents.parquet": "c17a979b0d8e758727675ba48d2b7e98976d5f28c7cd26007a43ca4d308433c9",
+    "data/processed/step_k2_population_freeze_v1_20261231/k2_freeze_manifest.json": "08d3f148a787d70d831bdf75dec80f6b926bdbae86cea535cb4d3bc49d467a14",
+    "data/processed/step_k2_population_freeze_v1_20261231/population.parquet": "8bf9bd6aada45d254e2bcba4515f8a172c906bd09de80c738d7e8997f90cf1e5",
+    "docs/step_j1_lexical_filter_contract.md": "456a73eed50fe28d917a2755dae02f5cdc00e5890f4ac034635a65244308464d",
+    "scripts/run_experiment1_50k_lexicon_lookup.py": "99c2525b9247a5a03b8e62d0c12651a6d94d22e7823dfc8b1f05305d6e7578ed",
+    "src/prompt2pages/data/step_i.py": "06e8e78e6091a15762c90ebf55da8792a689912913c4fb3a44020dee7cd3ca1f",
+    "src/prompt2pages/data/step_i4_lexicon.py": "15570f6ad6c7c9121fcea4de2b25fc8b8d7b9d2f16df0a8660cb9f15da99bd8b",
+    "src/prompt2pages/data/step_j1_lexical_filter.py": "94fa146deb0487bb7944f52859eb5801510b73e2e8fb5737eb99419552ab4b6e"
+  },
+  "j1": {
+    "entries": [
+      {
+        "entry_id": "lex1_1e4883bfee6a9d5857584c248254ba38974de9897584deee773489175691bfe5",
+        "term": "injection",
+        "term_type": "unigram",
+        "weight": 1.0
+      },
+      {
+        "entry_id": "lex1_53e7bf32bb701a3f8a4eb838f02afbe1200e378e5522f96667eab5cf78f4688c",
+        "term": "jailbreak",
+        "term_type": "unigram",
+        "weight": 1.0
+      },
+      {
+        "entry_id": "lex1_835f90fc89559ebae5e99b48576504762349ed1fdd133f7093dcc9d57e435790",
+        "term": "responses",
+        "term_type": "unigram",
+        "weight": 1.0
+      },
+      {
+        "entry_id": "lex1_aec9ffece27abbb00b7cef52865db60823a130d42f5579c2e7bb3f90a254d695",
+        "term": "prompt",
+        "term_type": "unigram",
+        "weight": 1.0
+      },
+      {
+        "entry_id": "lex1_be2ef03f9b7f2fe0dc3665dde9b7f980013a600992dff0ffdd50e964da449016",
+        "term": "prompt injection",
+        "term_type": "bigram",
+        "weight": 1.0
+      },
+      {
+        "entry_id": "lex1_cee150bd2cce3859fef890a9c7580fbd38c8c2ccbeac952542e66d1fc2b99103",
+        "term": "attacks",
+        "term_type": "unigram",
+        "weight": 1.0
+      }
+    ],
+    "entry_count": 6,
+    "j1_contract": "docs/step_j1_lexical_filter_contract.md",
+    "j1_implementation": "src/prompt2pages/data/step_j1_lexical_filter.py",
+    "lexicon": "data/lexicon/step_i4_5_lexicon_v1_20261230/lexicon_v1.parquet",
+    "lexicon_manifest": "data/lexicon/step_i4_5_lexicon_v1_20261230/lexicon_manifest_v1.json",
+    "lexicon_sha256": "f4db9e7f4daaadb84dc11bd8544f9f7c45c39424e875314ec02b6d1a0895d294",
+    "matching_semantics": "distinct entries; repeated entry once per document; overlaps independent; equal weight 1.0",
+    "threshold": "lex_hits >= 2"
+  },
+  "order": "document_id ascending",
+  "outputs_sha256": {
+    "active_candidates.parquet": "a6a1369381d75ac7b35f50822804cbc3f9adba763b10da2da6c359d03a6fb3ce",
+    "active_rejections.parquet": "c8eddc4ee122019b76d3daac15c78b1aa26d7a802e5e1d8b1ec519df6a701d22",
+    "all_documents.parquet": "33601f54149064006e8d2b818aaccb0989e2373d4c5a96c161e82ff00388f514",
+    "candidate_tiers.parquet": "a6a1369381d75ac7b35f50822804cbc3f9adba763b10da2da6c359d03a6fb3ce",
+    "summary.json": "ca4b6df386170f7ac3737096938fa14ad6734a3585b50f8a146fac84929bcce4",
+    "verification_report.md": "137d2fb62eb978693eeda739eec042bdd80abf5af3e72201ecca10def40ac7d0"
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1"
+  },
+  "policy": {
+    "active_threshold_operator": ">=",
+    "active_threshold_value": 1,
+    "historical_policy_version": "v1",
+    "historical_threshold_operator": ">=",
+    "historical_threshold_value": 2,
+    "retrieval_policy_version": "v2"
+  },
+  "python": "3.11.18",
+  "stage": "L2",
+  "stage1_pass": "historical v1 only",
+  "timestamp": "2026-12-31T11:45:42.150846+00:00",
+  "verification": [
+    {
+      "documents": 50000,
+      "status": "PASS",
+      "tier_1": 68,
+      "tier_2": 1545,
+      "zero_hits": 48387
+    },
+    {
+      "documents": 50000,
+      "status": "PASS",
+      "tier_1": 68,
+      "tier_2": 1545,
+      "zero_hits": 48387
+    }
+  ]
+}

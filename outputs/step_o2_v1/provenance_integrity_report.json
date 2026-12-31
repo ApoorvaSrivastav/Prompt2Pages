@@ -1,0 +1,55 @@
+{
+  "input_hashes": {
+    "e5_chunks": "ef6a87c9ac79b9e11ed9f5fb3ac92824ad51448eb0703be3057a5b934133e625",
+    "j4_contract": "dd6b0d589ef5468f6796a0dbad36de9c0681b0d45e3964e249cbf5a43aed1774",
+    "j5_contract": "8279b99429c6b3ff9fe6c0c97b8a3777dc4a33aed4dd94d466eea68c97c67dbd",
+    "l2_documents": "a6a1369381d75ac7b35f50822804cbc3f9adba763b10da2da6c359d03a6fb3ce",
+    "l2_manifest": "b967639461bacf07f6c24d4b6cb403396d2adf304beaf8dc9f7f177ae80a8564",
+    "m_chunks": "b93d3fe8554d327fff2540fb054ab7a8f09ffce870966cc7b98ba1fa329596dd",
+    "m_document_manifest": "31734447f87deb90912ec0ce2cd68c0a2cd8db1d92b154bd230007dd5e7bd8a6",
+    "m_manifest": "d73378bf47e0b7c389b35e3a06489c8b3bf07ac69e558ea972d5a5226df835a7",
+    "n2_5_manifest": "de293cee638e65f31fa5c5f57187f9a3f3a43a030dacac1b115366261602d08f",
+    "o1_features": "f27b6f62e2e4b2d34476d0d5f54294cde46622a85e398ce1ae344eab7e8b5e4e",
+    "o1_manifest": "6b21cbe5f3915bd36af423f3f28f7fbb85c6a8c59a1a1c269c9a1f65abb69671",
+    "pg2_chunks": "c2454ca4469ec989aaf8add959f258b4f1e558c96aea29e42e67aacb5869b9eb",
+    "protectai_chunks": "488e491de7739f661d3504a9d8bc87011c310d39792af4d741a56b33b0728866"
+  },
+  "o1_output_hashes": {
+    "aggregation_provenance": "ce3ea4f14d4ff0ada9adcffb1c2bcdbbdc0d3ba98ee16cee814f9a9311e44313",
+    "document_features": "f27b6f62e2e4b2d34476d0d5f54294cde46622a85e398ce1ae344eab7e8b5e4e",
+    "summary": "6512493937181cb19e4f22bccc60403876f74e98440b1d2344819e74559a3f5b",
+    "verification_report": "00cab9c49903aec4b22becd296df6c335fcc77e64f33790c4fd14324ae896795"
+  },
+  "provenance": {
+    "input_sha256_match": true,
+    "j4_contract_version": "j4-document-aggregation-v1",
+    "j5_contract_version": "j5-centroid-margin-quantile-bands-v1",
+    "n2_5_authoritative_paths": {
+      "prompt_guard_2_86m": {
+        "path": "outputs/step_n2_full_v1/prompt_guard_2_86m_chunk_predictions.parquet",
+        "sha256": "c2454ca4469ec989aaf8add959f258b4f1e558c96aea29e42e67aacb5869b9eb"
+      },
+      "protectai": {
+        "path": "outputs/step_n2_full_v1/protectai_chunk_predictions.parquet",
+        "sha256": "488e491de7739f661d3504a9d8bc87011c310d39792af4d741a56b33b0728866"
+      }
+    },
+    "o1_output_hash_matches": {
+      "aggregation_provenance": true,
+      "document_features": true,
+      "summary": true,
+      "verification_report": true
+    },
+    "source_mapping": {
+      "centroid_margin": "derived from document maxima",
+      "lex_hits": "L2",
+      "lex_score": "L2",
+      "pg2_max": "N2.5 chunk maxima",
+      "protectai_max": "N2.5 chunk maxima",
+      "rel_max": "J2/E5",
+      "unrel_max": "J2/E5"
+    },
+    "window_level_inputs_consumed": false
+  },
+  "status": "PASS"
+}

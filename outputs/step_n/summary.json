@@ -1,0 +1,26 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "counts": {
+    "e5": {
+      "success": 8252,
+      "failed": 0
+    },
+    "protectai": {
+      "success": 8139,
+      "failed": 113
+    },
+    "prompt_guard_2_86m": {
+      "success": 1566,
+      "failed": 6686
+    }
+  },
+  "verification": {
+    "status": "PASS",
+    "chunks": 8252,
+    "models": [
+      "E5",
+      "ProtectAI",
+      "Prompt Guard 2 86M"
+    ]
+  }
+}

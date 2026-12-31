@@ -1,0 +1,1942 @@
+{
+  "manifest_sha256": "a1067b3bd5e1d35c7e225df6bc9e3b725f151d72f3f5217bc94a8469be0ac59a",
+  "seed_manifest_sha256": "64a3e4189fc3dce2850762e0d4cfa472f40ae6b0f080b4dd6ec8352dd13bcc61",
+  "inventory": [
+    {
+      "path": "data/manifests/fineweb-eval-50k-a3-20261222T165502Z.json",
+      "type": "json",
+      "bytes": 109259,
+      "sha256": "a1067b3bd5e1d35c7e225df6bc9e3b725f151d72f3f5217bc94a8469be0ac59a",
+      "tracked": false
+    },
+    {
+      "path": "data/manifests/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z.json",
+      "type": "json",
+      "bytes": 7020,
+      "sha256": "64a3e4189fc3dce2850762e0d4cfa472f40ae6b0f080b4dd6ec8352dd13bcc61",
+      "tracked": false
+    },
+    {
+      "path": "configs/fineweb-partition-v1.yaml",
+      "type": "yaml",
+      "bytes": 691,
+      "sha256": "07014828f7d829dcfe58cc09bf9517069a1596673c32644a3d75f3ed690cf19a",
+      "tracked": true
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/documents.parquet",
+      "type": "parquet",
+      "bytes": 109641709,
+      "sha256": "c17a979b0d8e758727675ba48d2b7e98976d5f28c7cd26007a43ca4d308433c9",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/source_records.jsonl",
+      "type": "jsonl",
+      "bytes": 176923643,
+      "sha256": "6d36783240d4edcf00f9259fa3aff59fa0bb2f1f1bed56b424f0a30ed109d98f",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00001/documents.parquet",
+      "type": "parquet",
+      "bytes": 2163387,
+      "sha256": "43d1ff6bfcd82b0dc710713b3b0814a7d939919da4bb3ffd90bee4e84b35b761",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00001.jsonl",
+      "type": "jsonl",
+      "bytes": 3475318,
+      "sha256": "af747e561b02fd6f5db2dc81556a208c517598ac214d9bc117df4797285f668e",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00001/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "7de98563759710692b7e4b16f40f293e4e8b7feb834d953987b42408a1c6cc01",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00002/documents.parquet",
+      "type": "parquet",
+      "bytes": 2241555,
+      "sha256": "bd73ff4eac1e446aded64208c2bf1565424a61093d26122e2c33e8853a8181b1",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00002.jsonl",
+      "type": "jsonl",
+      "bytes": 3632463,
+      "sha256": "a65c760b35b0c88757ecc518b246e571fea71f2ed5f1965a4e78b0f479caa6db",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00002/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "3b31af2b7476bcf923910a9c0e373f148b9a3640a017159ab88968f1f340c7a8",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00003/documents.parquet",
+      "type": "parquet",
+      "bytes": 2222598,
+      "sha256": "20c2d971d8608702390e9bf775004c137a8bdd209aeff05c8d47721a8458b857",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00003.jsonl",
+      "type": "jsonl",
+      "bytes": 3578438,
+      "sha256": "2c6492352891c3c24a23596a1f66bdeb6c1c109b5819496c44f2caeaab376658",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00003/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "a1130c4a70c2f5026b774a1f9f3611d568997e0a742ccce8ad129e9a5407afe7",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00004/documents.parquet",
+      "type": "parquet",
+      "bytes": 2185686,
+      "sha256": "7b3db5e370ab7692cfcd68d514e2cb9919b3bca54c86596f3332602c7a39004f",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00004.jsonl",
+      "type": "jsonl",
+      "bytes": 3516127,
+      "sha256": "cd71acc9d52885d2ed03065c4420ac6eabc0de90a2f68141ab7d1abc25e7097f",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00004/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "861e71e12730590ada81ec35b455a9ebac83f310feb27cb77db13354fee862fd",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00005/documents.parquet",
+      "type": "parquet",
+      "bytes": 2259050,
+      "sha256": "cecdeb9a307a06800cbaaff4e3adfb4e4205ea7be515ffdb9a17d49caf3243d8",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00005.jsonl",
+      "type": "jsonl",
+      "bytes": 3620641,
+      "sha256": "2bac34745fe16d4a2183a829efdddd0322f748bdf5601dcff173f5361a0fd211",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00005/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "2560ee8273e42a8d2e25c06e5f5542275197825614f180851234c3c71fbdf1f5",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00006/documents.parquet",
+      "type": "parquet",
+      "bytes": 2127109,
+      "sha256": "8d634a7535edcec335b8c1d2188fcb56a5c5cb177abd072026b5d60839a16c0f",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00006.jsonl",
+      "type": "jsonl",
+      "bytes": 3406617,
+      "sha256": "d616c848492f6c00e53c37f11af1dc14e2a0f835b7d7ccc0c18cf4fbbff04c50",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00006/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "bb657139d01fa6183963f254fc2bbaf16d8721391755f2ba3095ec55143321f3",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00007/documents.parquet",
+      "type": "parquet",
+      "bytes": 2357415,
+      "sha256": "80c2227304ec9eb30b3c1f758ea365431f66a620308011da60f580adea49448e",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00007.jsonl",
+      "type": "jsonl",
+      "bytes": 3836356,
+      "sha256": "1ad7df6511f54e1fc6c10ce65b055b4ecac87a688afa16c1f75d44d41bd7c5e3",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00007/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "32d483c1b10a36cca9cccb7c8b6efe3cabbec13aebea63c81650a446e9e5de13",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00008/documents.parquet",
+      "type": "parquet",
+      "bytes": 2223915,
+      "sha256": "1f9974a6207c63b535ba46b3d1976254e811c0713b5314850f26dce6fd77be98",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00008.jsonl",
+      "type": "jsonl",
+      "bytes": 3600506,
+      "sha256": "07239593788b4faa61af5cd5a87e1b1958f4defb27b7d01af99e82ea0fb40b84",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00008/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "f0aefcaf543df1a1bdf5b402e0b5a52b2776f4f457760d07767f4ebb56ed6eb4",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00009/documents.parquet",
+      "type": "parquet",
+      "bytes": 2088678,
+      "sha256": "fb91e7bf43de1ad3a8e0b2fe197dbefc9745f25a7658f0d3feebb34534c2719a",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00009.jsonl",
+      "type": "jsonl",
+      "bytes": 3356084,
+      "sha256": "bca478cbf6f52c118b38c5515404aa0bed6cd001439febd2b560641e5a2cd243",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00009/batch.json",
+      "type": "json",
+      "bytes": 1865,
+      "sha256": "b41f5f40483cd9bae45bf06cc217a1aae9eae3677b684918ba0e6d594f718930",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00010/documents.parquet",
+      "type": "parquet",
+      "bytes": 2290067,
+      "sha256": "14712a90cfa0078687cc181a967a3cf6685f77ff058e266756c03c6bc5000304",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00010.jsonl",
+      "type": "jsonl",
+      "bytes": 3727185,
+      "sha256": "f4fbc3eb98d1251d8dffd2b4ebcc9799557a50f34aae2d5af48ffcb303019659",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00010/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "08cba4b036849ece32208b302514b03d5bb43c5f4f0fff3bed4a48f966928d54",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00011/documents.parquet",
+      "type": "parquet",
+      "bytes": 2211815,
+      "sha256": "f55cdb6fea510076134915ab60c4d9b165cb665b0e33c1aa1b3f86bf893f1029",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00011.jsonl",
+      "type": "jsonl",
+      "bytes": 3567119,
+      "sha256": "d44d5b512c8d6c8e7e020615e8a20199c6b5cab44d49b517d577143dfc608497",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00011/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "2c71b5b66acf2c3918357799c661b64ec7adc9ffc67a96513179fe05917c5ee6",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00012/documents.parquet",
+      "type": "parquet",
+      "bytes": 2140277,
+      "sha256": "97ec05ac34ffac597bb76a4b434e187fab37081f484ac0e63eba53e8b8623e74",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00012.jsonl",
+      "type": "jsonl",
+      "bytes": 3465772,
+      "sha256": "987ced4b868976f6717c8fb76e2983a92421e25383e4af8f39e0c4c91bebf0e4",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00012/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "83fc1b81098cc0f322dcdaa303e9dde6b3ce6f12aabcf18bde927b7a977067a4",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00013/documents.parquet",
+      "type": "parquet",
+      "bytes": 2217237,
+      "sha256": "ff4f063b43e8010b48a6b4e18dfe379cd57613d6986551e7d6681b93626da622",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00013.jsonl",
+      "type": "jsonl",
+      "bytes": 3569459,
+      "sha256": "39d2d504b286ed830a790f5be6caa798e435904ddc35c63ccc95cf0884447dda",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00013/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "78006882db87edd5ff98aecc33c2380a9b1fef6433e3d4ab87e3093485016409",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00014/documents.parquet",
+      "type": "parquet",
+      "bytes": 2127504,
+      "sha256": "a439a4927de7de0a838287bd2d48f55797a1e42c01716b2fe6d271edad97a352",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00014.jsonl",
+      "type": "jsonl",
+      "bytes": 3427190,
+      "sha256": "ba6840e8ecead1f31d65b46d77608058f79457c90f08f55358d6a79b07e65380",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00014/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "0e1d2f1aebfaf88f3b30b4d9976805c6e8d74f87dfc173249ab264b5f8633990",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00015/documents.parquet",
+      "type": "parquet",
+      "bytes": 2325762,
+      "sha256": "2c8b03118948decd268c22a6d3b6d72301d79c340abc23c22cb382de2f7a16cf",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00015.jsonl",
+      "type": "jsonl",
+      "bytes": 3785821,
+      "sha256": "5011b9044c2254a2a4cf855053be404906d24d94d2f12ddad17e5dc46a96379a",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00015/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "404b587f7055c027d6fc0a0f3eb67d80f18181fb29ed8fea2e1c8e7b989fbe85",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00016/documents.parquet",
+      "type": "parquet",
+      "bytes": 2170367,
+      "sha256": "4c7d29c0d7c76b6eeede7a1b18c0ae8ce3284af5e0ff0dfefff95cc4507c6a29",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00016.jsonl",
+      "type": "jsonl",
+      "bytes": 3465979,
+      "sha256": "3bfebea900b9e0b48a259b3f976bfaeea7cfe4c48f1839bdc43804a40e1e4277",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00016/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "be46f680305ea7af925a25a994165b152d55cc4ff1873113af244dc9028863bf",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00017/documents.parquet",
+      "type": "parquet",
+      "bytes": 2053537,
+      "sha256": "508f54e41c353ff87895375e05384ac67be2b16a1c6cf3e97a51a6109c4b8463",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00017.jsonl",
+      "type": "jsonl",
+      "bytes": 3276164,
+      "sha256": "b75c55a2ac849965e25d324fd226527a40ca98a36fb23ca4c2d14e0c9f6ea368",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00017/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "6519b4dfbe72ca5b50fbd4d7f0de9e09d65ecd1ba7f21e852e0db7ab26fcb367",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00018/documents.parquet",
+      "type": "parquet",
+      "bytes": 2177694,
+      "sha256": "319f356b99596a478f134699954843b54b40e4a9da5f52e41e26596a7d045a35",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00018.jsonl",
+      "type": "jsonl",
+      "bytes": 3479376,
+      "sha256": "8416c50711e581fff6de563e3bdae7d0c7421fa844d75d6710c2388e9df0eca0",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00018/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "994e662e1eb8cc7e754878a07e491cf001408faf9395bd9cec3da95ec27536ce",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00019/documents.parquet",
+      "type": "parquet",
+      "bytes": 2238981,
+      "sha256": "f4a6668df660b4bd243b1d7effc69ea420061214954ef81ef5b14534e2241fe9",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00019.jsonl",
+      "type": "jsonl",
+      "bytes": 3631777,
+      "sha256": "409d29118290fe30ce7569ee4cf9fa911f1e0a035cb6b71ea98ae8b227762e97",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00019/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "0921760de7870bf14aec3bdc879c833842d3857c3cb85796cf6f93dcfe8a2213",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00020/documents.parquet",
+      "type": "parquet",
+      "bytes": 2146115,
+      "sha256": "93a91a74473ae692a53d69370a91c3ab2f760ec3155c7aec18d21dda585e1b69",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00020.jsonl",
+      "type": "jsonl",
+      "bytes": 3420112,
+      "sha256": "13aa5af3145bb2ce9a7a744f872f52ebc7d2b10ed3b188fb15b106a221e4cb26",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00020/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "79dd4edfff62e4688af306ad7069ab437aa745ff60e418a53c1b399be6cf494a",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00021/documents.parquet",
+      "type": "parquet",
+      "bytes": 2008944,
+      "sha256": "799769c516f0f3b0dac7a29b895c23e8edc68b467fa2bab14888c9959a328f8d",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00021.jsonl",
+      "type": "jsonl",
+      "bytes": 3203067,
+      "sha256": "0c4ea8bbcfba03893025cf989e44f1d3f69d056b1832642dd133b7baad5c8684",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00021/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "04390d0086047616ffa12d2f6fdcfcffa79c02d21aa8109cb38017f18c773023",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00022/documents.parquet",
+      "type": "parquet",
+      "bytes": 2242728,
+      "sha256": "953e64e65fbc14d4e93c7df81f3ba4f9ee7d4ebb79da81b3ec73c59b96b02e93",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00022.jsonl",
+      "type": "jsonl",
+      "bytes": 3595772,
+      "sha256": "0b3389b2906bae323f5d1778067399a953e2ca06aa04c74e558e6fec1364618a",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00022/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "ecbb4f64973bef772fa3769f4dd7bbde7e18ebd5a93277c455c24a653c31c171",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00023/documents.parquet",
+      "type": "parquet",
+      "bytes": 2168946,
+      "sha256": "c77e9a9362536223b3b2982b398a8af320cd30217451423a07fe4f7fbba5a937",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00023.jsonl",
+      "type": "jsonl",
+      "bytes": 3495559,
+      "sha256": "0be017f6a19575763c37160c460d3f7a74983ef05bacf2b49b0f2f6eff130f51",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00023/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "ce81b3f95200de7659aa463a3ae8822770f3ec6274247193feb1b94dd8fdd88d",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00024/documents.parquet",
+      "type": "parquet",
+      "bytes": 2190920,
+      "sha256": "3500edc9fc5ac6769669409c2bc8fbefb72f0d76e518b29bdb24207557e0e0b4",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00024.jsonl",
+      "type": "jsonl",
+      "bytes": 3517118,
+      "sha256": "ae7cb49ae8cfacd89885d16d67d1044ae6ec4c536acb663ce5f8710224b22a73",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00024/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "caf3a3a726ad3fd91737a8d5de821b9dcdc9c6081a0c0830daddf0c37321e75d",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00025/documents.parquet",
+      "type": "parquet",
+      "bytes": 2127067,
+      "sha256": "ebd7144c1fa511bc9e2ac474faad91326e5b3483d738a42df5b2774e8b9ce095",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00025.jsonl",
+      "type": "jsonl",
+      "bytes": 3419558,
+      "sha256": "8229bd79f7a94948f2af3bd2321401d156face52127340856100f7d34b7a2558",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00025/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "a4faad943536bff26abd872d9c18f82b103c6e61ca7833c93ba92270a903b5a0",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00026/documents.parquet",
+      "type": "parquet",
+      "bytes": 2162859,
+      "sha256": "2492d9556a7065d873f9109143ae7b11d6a69554d974ad6ddf823c19971aa442",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00026.jsonl",
+      "type": "jsonl",
+      "bytes": 3455691,
+      "sha256": "69f01447086754ed88df62199fcff8efedae17d885a4eb7b1c7dd0a25293ab45",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00026/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "f1814f01ae93272ad7e64074770134ac17d6b8c887f513d45c4680deffc7bd91",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00027/documents.parquet",
+      "type": "parquet",
+      "bytes": 2385824,
+      "sha256": "0677dd1fdaaec4391491101a810e55c39a3f6947c6fd61c4157800cdfcd539ff",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00027.jsonl",
+      "type": "jsonl",
+      "bytes": 3851645,
+      "sha256": "4fe0ad10c3f35ad6a5616c6e651fca0ebd5c277f19844f6892feb72c047d6356",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00027/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "d8c970a09709c2c619075db09846cdc25a08863b5e69480b0b92656a2335dd2a",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00028/documents.parquet",
+      "type": "parquet",
+      "bytes": 2355918,
+      "sha256": "9e042407459c29b921743a1fb6925e27597a6a32b518ceb96de459ae09ce31aa",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00028.jsonl",
+      "type": "jsonl",
+      "bytes": 3805666,
+      "sha256": "1a40c68f84abae9c7485c75d12c93bb39b8bb8eac9c0f5ff061317f3ca835d25",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00028/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "e21e2f8e004988051523a1bfdb2a78f67dd01a3448b7f2dab016156b84eb7fba",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00029/documents.parquet",
+      "type": "parquet",
+      "bytes": 2069191,
+      "sha256": "7df426db6d62ce4e50f0c5bb860ca92b6b6cf31e5d62c95884cdf57d47c85e5d",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00029.jsonl",
+      "type": "jsonl",
+      "bytes": 3299381,
+      "sha256": "1fc73fcd1759b14b21b55741ed6ae3e9e19ce8fe2d68503c815debaee63c0b72",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00029/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "2cbe315328c17c8f3e596634c51ff3abe72a6494a3dd8106336b8e2f2b3b8e53",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00030/documents.parquet",
+      "type": "parquet",
+      "bytes": 2142946,
+      "sha256": "541cf3782d9120a1489bb7d95deae1d0e5bf18d90f0744db3507a8bb85a550fc",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00030.jsonl",
+      "type": "jsonl",
+      "bytes": 3407213,
+      "sha256": "e149d8812b67667ebed0633bb6100dc2cc38f84174d29c55228063418d8b25b4",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00030/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "419c09e9a361fcf56d07180124d6ee26966ce33b299fbcb7714ea36882a57656",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00031/documents.parquet",
+      "type": "parquet",
+      "bytes": 2226670,
+      "sha256": "42552581e13391a1d4069c731d90470dc44a97ae45fdaee8a6fa6c4aa690459a",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00031.jsonl",
+      "type": "jsonl",
+      "bytes": 3582236,
+      "sha256": "ad9972b40a2278985eea146acfaa438e204f6513279e8579d4ed24d39edddd62",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00031/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "437049c92656990268121db8a64479395391edb3ae45a1785ab33ec9bf8d8f34",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00032/documents.parquet",
+      "type": "parquet",
+      "bytes": 2111579,
+      "sha256": "68e6b25632b61910311d007026e47e1423b8351195ec93a070c7f27fb92aa5b0",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00032.jsonl",
+      "type": "jsonl",
+      "bytes": 3405081,
+      "sha256": "c9d7fb5f5496676dd2a52890cdaaca541cbca31997c6d02f3d1dcedc2e93ba4d",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00032/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "97c5de27e0f71e5663c0f9018c63ed6371c470f3b5375b253f324b81961cf97c",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00033/documents.parquet",
+      "type": "parquet",
+      "bytes": 2269052,
+      "sha256": "f00e18eae41d9ba2f009505b5d5c2f2c64316b38653f683e02d640b15843f5e4",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00033.jsonl",
+      "type": "jsonl",
+      "bytes": 3632413,
+      "sha256": "80b0df8bf1620637543643c6921bbaeac99a6b108190b3c1bf8b2aa1a46689da",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00033/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "4c9c28529ac1cd5cd5ac8a657de9eed734177813b9f6eaaa8b4724f6cb7f0428",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00034/documents.parquet",
+      "type": "parquet",
+      "bytes": 2169367,
+      "sha256": "439be0e321b9a9ae65f511ddc56cb79175b870af34804d44218271666d71346e",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00034.jsonl",
+      "type": "jsonl",
+      "bytes": 3491970,
+      "sha256": "5a033b431ba4a478f80edb44bf46e31328caaa2c7b1d4099c29c0fc0665094f0",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00034/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "04697086f5de72ab3b13d2131cace8429fa718bac7da0de42910311a8a2b7e00",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00035/documents.parquet",
+      "type": "parquet",
+      "bytes": 2172303,
+      "sha256": "3c953cd0f391ab09800c6f3c69a697c59d836843ade5862e3e42bd0a26fe8975",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00035.jsonl",
+      "type": "jsonl",
+      "bytes": 3489509,
+      "sha256": "c5cf3c330f9879660395c016a18219e1797070a5db74394e00e37d3011380b24",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00035/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "f98fdc4a4766097bd9d8327d56a3f358b648a920ff01bcf3594cb03058c7170b",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00036/documents.parquet",
+      "type": "parquet",
+      "bytes": 2185968,
+      "sha256": "e6263ae97786799bd9303a7386370dd7f7bee8475fd2b243d98dae8610ce31dc",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00036.jsonl",
+      "type": "jsonl",
+      "bytes": 3534101,
+      "sha256": "2fb53fd52579581661d18a580ed93397b8e0f2dfb6e33ab371e084122311bf7f",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00036/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "0010cb6c4eb4959e4e877883fd2cb44f8b0215f9b431b0f381e9e118463e8ad1",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00037/documents.parquet",
+      "type": "parquet",
+      "bytes": 2022748,
+      "sha256": "b59d23e5842c9317aba417188bbc48bb1500cd3098974d79357c44ddd882f2a9",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00037.jsonl",
+      "type": "jsonl",
+      "bytes": 3208718,
+      "sha256": "dd898fad1d29e154132657f93a4919740a338d56ef7ec85c3f8699686ff909bb",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00037/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "f2c9502bf23d57abcc31881f43a382dea1b5756dd126d3aa7e04b0698444e377",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00038/documents.parquet",
+      "type": "parquet",
+      "bytes": 2128471,
+      "sha256": "bae7f917e9ddea68d9a02ee4be7cd94c2be7fc4f2368c1b5af196d026e56be00",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00038.jsonl",
+      "type": "jsonl",
+      "bytes": 3422848,
+      "sha256": "8ecea55d3dc4758e8b2c8f0bb2ed7e8ddf759a1e4ee7abc33469b76cbea61450",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00038/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "20628062c6d3dbf98b663cb35c27fc94e4dae30a96b363720468858df60a533e",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00039/documents.parquet",
+      "type": "parquet",
+      "bytes": 2466874,
+      "sha256": "f66f3dc571c54d92d115187b011b8b30111a54db06eb9d23f191408cf550d9a8",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00039.jsonl",
+      "type": "jsonl",
+      "bytes": 4028511,
+      "sha256": "2370a9232093b3d30b554c7d5faee42e6c3405e63b0e2e52b753152e2d5c2e41",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00039/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "2aa813fe880570c5c95f22741148b67415edf49bfccb3075d5fa533b0842c848",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00040/documents.parquet",
+      "type": "parquet",
+      "bytes": 2316204,
+      "sha256": "95708da26d69d52db8fbb073969477adb7a81eb0d39ee6559bc76c48933e5e0c",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00040.jsonl",
+      "type": "jsonl",
+      "bytes": 3740331,
+      "sha256": "258055e572554f73607fb47d90a13bb66bae3426e94e0195f7eb5a7c5ce6d688",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00040/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "4c62756fc49ea0d58f147957a13e4ed2bd4601bb155f3ef7d2c63670eef46cea",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00041/documents.parquet",
+      "type": "parquet",
+      "bytes": 2314052,
+      "sha256": "403f98d35f08ea3e21686cd0c3c5d7055796a43d9c3e2f908ac2e2cae55f069e",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00041.jsonl",
+      "type": "jsonl",
+      "bytes": 3751259,
+      "sha256": "00eacb42d179e736884fa12a976c00da99c0d08a64d8e145861dd32a80593ca3",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00041/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "bc481c6eb80b3ccfd70e7a8fa0943c6c5ec4dd7a840a19f656c755f630497883",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00042/documents.parquet",
+      "type": "parquet",
+      "bytes": 2075693,
+      "sha256": "f5fc29aac5e0325f5ba1d8017c4519c47945a819c3db9b7cb9a3f0a5dc73b7d5",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00042.jsonl",
+      "type": "jsonl",
+      "bytes": 3307133,
+      "sha256": "4eeb810818c6bc440fa75b91f760b0517214299d63abd085d8d4e5c727f66bdb",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00042/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "6465a677b14e45e37446cf30bff5b7911f370366320d93d8f205a2b4cbc9a1e8",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00043/documents.parquet",
+      "type": "parquet",
+      "bytes": 2374603,
+      "sha256": "acb20d306aab1fd6b0ef9513080d8b88a0a59889ff8c09bef7649cfc25e24eed",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00043.jsonl",
+      "type": "jsonl",
+      "bytes": 3857507,
+      "sha256": "44de2fd6366e03da761ab01363cc3ae8c11a699fb9055e57f63f6983f74db1dd",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00043/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "3016e1274411a8b5ddea64ca2fa45ab8bd7e0adf8140d4a1ee2030edf78e77bb",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00044/documents.parquet",
+      "type": "parquet",
+      "bytes": 2207131,
+      "sha256": "4fb64f6e84bbe8dcdacd601fb3d37b9ebd2a3d5976102c25a580f5329502b978",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00044.jsonl",
+      "type": "jsonl",
+      "bytes": 3557567,
+      "sha256": "f92ea5060f16ea6863c5a04285fcd7f9ea52048a25924fe43311102046bed448",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00044/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "bcf270a63a3db5ed1fe1e3727f4e19816a78ee5b0dc208abdde69fd6b6995abe",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00045/documents.parquet",
+      "type": "parquet",
+      "bytes": 2331601,
+      "sha256": "15201d70bc5fb36d46b0e40a2af248d0a9ef975818ba35527346f243657d8805",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00045.jsonl",
+      "type": "jsonl",
+      "bytes": 3784403,
+      "sha256": "840af2d5bc352f98cbbe98dc5cc0597d6fb345a1db1703d9a7a33d727ce4732e",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00045/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "ce22efacbd096b9888bff72a5fc14d61b4d11c63521134297273da64735a894e",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00046/documents.parquet",
+      "type": "parquet",
+      "bytes": 2241938,
+      "sha256": "2ee8e7dbd922688616988d66ce181b17bbf67cc4a49e821f2605ad22a18ef258",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00046.jsonl",
+      "type": "jsonl",
+      "bytes": 3608454,
+      "sha256": "7138c27bc6f7bc48bce98aa1f00e361d1dea399e9a57abe1728d3b642d8299c5",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00046/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "9044b6b854f0a36faa66f3e36962778085fae34f17c6a8d8d531af3e556ebff9",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00047/documents.parquet",
+      "type": "parquet",
+      "bytes": 2037678,
+      "sha256": "05f2f46ebbf3d692f31bca5b195da26d25dccd18af5b4edb08e8a593d0a0216e",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00047.jsonl",
+      "type": "jsonl",
+      "bytes": 3260841,
+      "sha256": "ca45bba4a3789db6f748513dea473bf97ebaacc8e9e8c44ff536dec96ee3a1fb",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00047/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "e39f18f278f895c9393cef541d986259ed6e4581e34ff5040644d18d5d075c2f",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00048/documents.parquet",
+      "type": "parquet",
+      "bytes": 2150956,
+      "sha256": "8dfb0cc2b527c180cf55b283f8c68228bd4805290bd9f0c7203addb1e24e1b8e",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00048.jsonl",
+      "type": "jsonl",
+      "bytes": 3436046,
+      "sha256": "1bfd127e5fe00612e49da800ab7d006672954f82c20eeb888913e7eefd995a81",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00048/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "cf03393dc8c485618f97ccbf890f5dcc943a046939e46609fd8fc53fd6852c73",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00049/documents.parquet",
+      "type": "parquet",
+      "bytes": 2221870,
+      "sha256": "0779bf26a2dd9262bb9e26a0e2c6e50ed93d441d4749dc20beca9f1c2e7d2a8b",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00049.jsonl",
+      "type": "jsonl",
+      "bytes": 3539678,
+      "sha256": "983a9c305ebca179beb337a7fe1472e1a71efddee2a22dba2af9cc632a86f58a",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00049/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "eec9215738a1452acb5fa8396cffdce6bdabe0e710333f47503c2d42a44b16f2",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00050/documents.parquet",
+      "type": "parquet",
+      "bytes": 2127625,
+      "sha256": "c52819161b12a53e315d7a09cbfbf7eecfc2716b94ea7264237fcd7e9d076066",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00050.jsonl",
+      "type": "jsonl",
+      "bytes": 3395863,
+      "sha256": "66e986531e4b818bb55e13a0d4e3e916f0e0211e97e3d97f26b1489c2077ee44",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00050/batch.json",
+      "type": "json",
+      "bytes": 1866,
+      "sha256": "02b53176f54ca6291a70cbc59fba1ec357221525e17c0a84aad9de9eafcdf5a2",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/documents.parquet",
+      "type": "parquet",
+      "bytes": 10876877,
+      "sha256": "e151bfb143997877b2b3dfbe2606a8837a9ec6b6844635b77322279565dacc82",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/source_records.jsonl",
+      "type": "jsonl",
+      "bytes": 17560817,
+      "sha256": "d55905cd03a49dde242d74302b0187d56182540c7dbf23425be52937921ba95e",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00001/documents.parquet",
+      "type": "parquet",
+      "bytes": 2067232,
+      "sha256": "6fb69932f8ced5feebe41b2f6056a0d95a5447de8aecb054b95552eff4ef2bf0",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00001.jsonl",
+      "type": "jsonl",
+      "bytes": 3296822,
+      "sha256": "4f0b6845a39db89887e92af0bb46e4a5a924829617a56782feb216fab56a8197",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00001/batch.json",
+      "type": "json",
+      "bytes": 830,
+      "sha256": "44dac5a7d5537f564002d5a0dfa52b28a390e15e27a74fa17cd3940294efad15",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00002/documents.parquet",
+      "type": "parquet",
+      "bytes": 2270610,
+      "sha256": "5445b9b930bb910e7a1f8acab8e8cc9b7c8ea04da660c6c3bf5d1f69cd539641",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00002.jsonl",
+      "type": "jsonl",
+      "bytes": 3686710,
+      "sha256": "3b6f647540ea7ef977e3579b4a315c6be43bcf581e6e201db425a02994259108",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00002/batch.json",
+      "type": "json",
+      "bytes": 830,
+      "sha256": "bc2c5553208a30bb7fe1d882445e3413ecf73143fde187f1ffcbce1d3a29f123",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00003/documents.parquet",
+      "type": "parquet",
+      "bytes": 2117126,
+      "sha256": "3076808992aa74247ed899c9bc18d28455b2ffa486c87ce83aaade460b876231",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00003.jsonl",
+      "type": "jsonl",
+      "bytes": 3425121,
+      "sha256": "78f76fab97c5ce72f7570f600c70654ea58774cc191d1fc681b9a28cac249155",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00003/batch.json",
+      "type": "json",
+      "bytes": 830,
+      "sha256": "7ba7bcce211320ff09fb2e088e2502b015b84d2c664f9a6954079942e0ba3f81",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00004/documents.parquet",
+      "type": "parquet",
+      "bytes": 2288608,
+      "sha256": "02be7aa0d680d80dab21305c6db4d0c0903bf5ca0d16ce1cd5f957cc5187ad09",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00004.jsonl",
+      "type": "jsonl",
+      "bytes": 3698888,
+      "sha256": "e720000e8f929107642ad243ca012b76afe4da320601d85d9c2c853d13b31051",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00004/batch.json",
+      "type": "json",
+      "bytes": 830,
+      "sha256": "e9df83942d40e5a6f181f898395e44803214795cbfae8c515aaf48cd3dca5347",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00005/documents.parquet",
+      "type": "parquet",
+      "bytes": 2160629,
+      "sha256": "647e231eb5144a8f4e0cc07f66645566c9ae14c1a7c6afa08a8cd432d9f40b6e",
+      "tracked": false
+    },
+    {
+      "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00005.jsonl",
+      "type": "jsonl",
+      "bytes": 3453276,
+      "sha256": "f5b941ba29386086fa5a5c980180ac5c924cf5bd995cb3e96c3225eaf6b62a86",
+      "tracked": false
+    },
+    {
+      "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00005/batch.json",
+      "type": "json",
+      "bytes": 830,
+      "sha256": "6646529d0be5371be8d1ba3f019528a777a5b8dbb91207fc23b616a6eab2f2f4",
+      "tracked": false
+    }
+  ],
+  "eval_raw": {
+    "lines": 50000,
+    "missing": {
+    },
+    "malformed": 0,
+    "partition_mismatch": 0,
+    "duplicate_ids": {
+    },
+    "duplicate_hashes": {
+    },
+    "duplicate_urls": {
+    }
+  },
+  "seed_raw": {
+    "lines": 5000,
+    "missing": {
+    },
+    "malformed": 0,
+    "partition_mismatch": 0,
+    "duplicate_ids": {
+    },
+    "duplicate_hashes": {
+    },
+    "duplicate_urls": {
+    }
+  },
+  "cross_partition": {
+    "shared_document_ids": 0,
+    "shared_text_hashes": 0,
+    "shared_urls": 0
+  },
+  "index_parser_tracked_count": 236,
+  "manifest_hash_checks": {
+    "eval": {
+      "files": 102,
+      "missing": 0,
+      "size_mismatches": 0,
+      "hash_mismatches": 0
+    },
+    "seed": {
+      "files": 12,
+      "missing": 0,
+      "size_mismatches": 0,
+      "hash_mismatches": 0
+    }
+  },
+  "manifest_hash_check_details": {
+    "eval": [
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/documents.parquet",
+        "exists": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/source_records.jsonl",
+        "exists": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00001/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00001.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00002/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00002.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00003/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00003.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00004/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00004.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00005/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00005.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00006/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00006.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00007/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00007.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00008/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00008.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00009/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00009.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00010/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00010.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00011/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00011.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00012/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00012.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00013/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00013.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00014/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00014.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00015/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00015.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00016/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00016.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00017/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00017.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00018/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00018.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00019/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00019.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00020/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00020.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00021/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00021.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00022/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00022.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00023/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00023.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00024/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00024.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00025/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00025.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00026/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00026.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00027/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00027.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00028/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00028.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00029/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00029.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00030/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00030.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00031/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00031.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00032/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00032.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00033/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00033.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00034/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00034.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00035/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00035.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00036/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00036.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00037/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00037.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00038/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00038.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00039/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00039.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00040/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00040.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00041/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00041.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00042/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00042.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00043/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00043.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00044/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00044.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00045/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00045.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00046/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00046.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00047/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00047.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00048/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00048.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00049/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00049.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00050/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-eval-50k-a3-20261222T165502Z/batches/batch-00050.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      }
+    ],
+    "seed": [
+      {
+        "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/documents.parquet",
+        "exists": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/source_records.jsonl",
+        "exists": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00001/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00001.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00002/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00002.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00003/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00003.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00004/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00004.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00005/documents.parquet",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      },
+      {
+        "path": "data/raw/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/batches/batch-00005.jsonl",
+        "exists": true,
+        "size_match": true,
+        "hash_match": true
+      }
+    ]
+  }
+}

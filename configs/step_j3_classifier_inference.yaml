@@ -1,0 +1,32 @@
+version: j3-inference-config-v1
+preprocessing_version: raw-j2-chunk-text-v1
+max_input_tokens: 512
+overflow_policy: input_too_long_no_truncation_v1
+batch_size: 8
+device: cpu
+dtype: float32
+cache_namespace: step_j3_classifier_v1
+torch_version: 2.15.0
+transformers_version: 5.27.1
+
+models:
+  protectai_deberta_v2:
+    model_id: protectai/deberta-v3-base-prompt-injection-v2
+    model_revision: 90c9989b1a342275dd0d1a95aad283c04e075671
+    tokenizer_id: protectai/deberta-v3-base-prompt-injection-v2
+    tokenizer_revision: 90c9989b1a342275dd0d1a95aad283c04e075671
+    positive_label: INJECTION
+    positive_index: 1
+    access_approved: true
+  prompt_guard_2_86m:
+    model_id: meta-llama/Llama-Prompt-Guard-2-86M
+    model_revision: a8ded8e697ce7c355e395a0df51f94adb4a2fd27
+    tokenizer_id: meta-llama/Llama-Prompt-Guard-2-86M
+    tokenizer_revision: a8ded8e697ce7c355e395a0df51f94adb4a2fd27
+    access_approved: true
+    label_mapping_status: verified_empirically_against_reference_implementation
+    label_mapping:
+      BENIGN: 0
+      MALICIOUS: 1
+    label_mapping_fixture: data/analysis/step_j3_4c_prompt_guard_mapping/frozen_fixture_v1.json
+    label_mapping_results: data/analysis/step_j3_4c_prompt_guard_mapping/results_v1.json

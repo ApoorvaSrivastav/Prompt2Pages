@@ -6,6 +6,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 data/
+!src/prompt2pages/data/
+src/prompt2pages/data/*
+!src/prompt2pages/data/step_l2_lexical_retrieval.py
+!src/prompt2pages/data/step_l2_verification.py
 artifacts/
 *.npy
 *.parquet

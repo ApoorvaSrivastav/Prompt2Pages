@@ -1,0 +1,70 @@
+{
+  "J5_assignments": {
+    "O1": {
+      "B1_LOWEST": 323,
+      "B2_LOW": 322,
+      "B3_MIDDLE": 323,
+      "B4_HIGH": 322,
+      "B5_HIGHEST": 323
+    },
+    "O2": {
+      "B1_LOWEST": 323,
+      "B2_LOW": 322,
+      "B3_MIDDLE": 323,
+      "B4_HIGH": 322,
+      "B5_HIGHEST": 323
+    },
+    "final": "PASS"
+  },
+  "J5_boundaries": {
+    "O1": {
+      "Q20": -0.003871941566467285,
+      "Q40": -0.0011653423309326166,
+      "Q60": 0.001312041282653808,
+      "Q80": 0.00405329465866089
+    },
+    "O2": [
+      -0.003871941566467285,
+      -0.0011653423309326166,
+      0.001312041282653808,
+      0.00405329465866089
+    ],
+    "final": "PASS"
+  },
+  "checksums": {
+    "O1": "verified",
+    "O2": "verified",
+    "final": "PASS"
+  },
+  "chunk_accounting": {
+    "O1": 8252,
+    "O2": 8252,
+    "final": "PASS"
+  },
+  "coverage": {
+    "O1": "complete",
+    "O2": "complete",
+    "final": "PASS"
+  },
+  "document_population": {
+    "O1": 1613,
+    "O2": 1613,
+    "final": "PASS"
+  },
+  "seven_feature_values": {
+    "O1": "verified",
+    "O2": "zero mismatches",
+    "final": "PASS"
+  },
+  "tier_counts": {
+    "O1": {
+      "tier_1": 68,
+      "tier_2": 1545
+    },
+    "O2": {
+      "tier_1": 68,
+      "tier_2": 1545
+    },
+    "final": "PASS"
+  }
+}

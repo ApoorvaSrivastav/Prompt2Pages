@@ -1,0 +1,43 @@
+{
+  "authoritative_output": {
+    "path": "outputs/step_o1_v1/document_features.parquet",
+    "sha256": "f27b6f62e2e4b2d34476d0d5f54294cde46622a85e398ce1ae344eab7e8b5e4e"
+  },
+  "counts": {
+    "chunks": 8252,
+    "documents": 1613,
+    "tier_1": 68,
+    "tier_2": 1545
+  },
+  "feature_missingness": {
+    "centroid_margin": 0,
+    "lex_hits": 0,
+    "lex_score": 0,
+    "pg2_max": 0,
+    "protectai_max": 0,
+    "rel_max": 0,
+    "unrel_max": 0
+  },
+  "formally_frozen": true,
+  "j5_band_counts": {
+    "B1_LOWEST": 323,
+    "B2_LOW": 322,
+    "B3_MIDDLE": 323,
+    "B4_HIGH": 322,
+    "B5_HIGHEST": 323
+  },
+  "status": "PASS",
+  "step": "O3",
+  "tests_required": [
+    "O1-focused",
+    "O2-focused",
+    "J4/J5/J6 regression",
+    "full suite",
+    "Ruff"
+  ],
+  "tier_counts": {
+    "tier_1": 68,
+    "tier_2": 1545
+  },
+  "version": "o3-document-features-freeze-v1"
+}

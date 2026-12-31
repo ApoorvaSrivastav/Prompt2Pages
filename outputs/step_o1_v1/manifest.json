@@ -1,0 +1,172 @@
+{
+  "contracts": {
+    "feature_vector": [
+      "lex_hits",
+      "lex_score",
+      "rel_max",
+      "unrel_max",
+      "centroid_margin",
+      "protectai_max",
+      "pg2_max"
+    ],
+    "j4": "j4-document-aggregation-v1",
+    "j5": "j5-centroid-margin-quantile-bands-v1"
+  },
+  "created_at": "2026-12-31T16:33:49.021665+00:00",
+  "input_counts": {
+    "chunks": 8252,
+    "documents": 1613
+  },
+  "inputs": {
+    "e5_chunks": {
+      "path": "outputs/step_n/centroid_similarities.parquet",
+      "sha256": "ef6a87c9ac79b9e11ed9f5fb3ac92824ad51448eb0703be3057a5b934133e625"
+    },
+    "j4_contract": {
+      "path": "docs/step_j4_document_aggregation_contract.md",
+      "sha256": "dd6b0d589ef5468f6796a0dbad36de9c0681b0d45e3964e249cbf5a43aed1774"
+    },
+    "j5_contract": {
+      "path": "docs/step_j5_centroid_margin_quantile_bands_contract.md",
+      "sha256": "8279b99429c6b3ff9fe6c0c97b8a3777dc4a33aed4dd94d466eea68c97c67dbd"
+    },
+    "l2_documents": {
+      "path": "outputs/step_l2/active_candidates.parquet",
+      "sha256": "a6a1369381d75ac7b35f50822804cbc3f9adba763b10da2da6c359d03a6fb3ce"
+    },
+    "l2_manifest": {
+      "path": "outputs/step_l2/manifest.json",
+      "sha256": "b967639461bacf07f6c24d4b6cb403396d2adf304beaf8dc9f7f177ae80a8564"
+    },
+    "m_chunks": {
+      "path": "outputs/step_m/candidate_chunks.parquet",
+      "sha256": "b93d3fe8554d327fff2540fb054ab7a8f09ffce870966cc7b98ba1fa329596dd"
+    },
+    "m_document_manifest": {
+      "path": "outputs/step_m/document_chunk_manifest.parquet",
+      "sha256": "31734447f87deb90912ec0ce2cd68c0a2cd8db1d92b154bd230007dd5e7bd8a6"
+    },
+    "m_manifest": {
+      "path": "outputs/step_m/manifest.json",
+      "sha256": "d73378bf47e0b7c389b35e3a06489c8b3bf07ac69e558ea972d5a5226df835a7"
+    },
+    "n2_5_manifest": {
+      "path": "outputs/step_n2_5_freeze_v1/n2_5_manifest.json",
+      "sha256": "de293cee638e65f31fa5c5f57187f9a3f3a43a030dacac1b115366261602d08f"
+    },
+    "pg2_chunks": {
+      "path": "outputs/step_n2_full_v1/prompt_guard_2_86m_chunk_predictions.parquet",
+      "sha256": "c2454ca4469ec989aaf8add959f258b4f1e558c96aea29e42e67aacb5869b9eb"
+    },
+    "protectai_chunks": {
+      "path": "outputs/step_n2_full_v1/protectai_chunk_predictions.parquet",
+      "sha256": "488e491de7739f661d3504a9d8bc87011c310d39792af4d741a56b33b0728866"
+    }
+  },
+  "j4_provenance": {
+    "aggregation_version": "j4-document-aggregation-v1",
+    "feature_vector": [
+      "lex_hits",
+      "lex_score",
+      "rel_max",
+      "unrel_max",
+      "centroid_margin",
+      "protectai_max",
+      "pg2_max"
+    ],
+    "input_provenance": {
+      "input_sha256": {
+        "e5_chunks": "ef6a87c9ac79b9e11ed9f5fb3ac92824ad51448eb0703be3057a5b934133e625",
+        "j4_contract": "dd6b0d589ef5468f6796a0dbad36de9c0681b0d45e3964e249cbf5a43aed1774",
+        "j5_contract": "8279b99429c6b3ff9fe6c0c97b8a3777dc4a33aed4dd94d466eea68c97c67dbd",
+        "l2_documents": "a6a1369381d75ac7b35f50822804cbc3f9adba763b10da2da6c359d03a6fb3ce",
+        "l2_manifest": "b967639461bacf07f6c24d4b6cb403396d2adf304beaf8dc9f7f177ae80a8564",
+        "m_chunks": "b93d3fe8554d327fff2540fb054ab7a8f09ffce870966cc7b98ba1fa329596dd",
+        "m_document_manifest": "31734447f87deb90912ec0ce2cd68c0a2cd8db1d92b154bd230007dd5e7bd8a6",
+        "m_manifest": "d73378bf47e0b7c389b35e3a06489c8b3bf07ac69e558ea972d5a5226df835a7",
+        "n2_5_manifest": "de293cee638e65f31fa5c5f57187f9a3f3a43a030dacac1b115366261602d08f",
+        "pg2_chunks": "c2454ca4469ec989aaf8add959f258b4f1e558c96aea29e42e67aacb5869b9eb",
+        "protectai_chunks": "488e491de7739f661d3504a9d8bc87011c310d39792af4d741a56b33b0728866"
+      }
+    },
+    "tie_breaking": "maximum value, then stable chunk order (chunk_index, chunk_id)"
+  },
+  "j5_provenance": {
+    "boundary_convention": "B1 <= Q20; B2 (Q20, Q40]; B3 (Q40, Q60]; B4 (Q60, Q80]; B5 > Q80",
+    "contract_version": "j5-centroid-margin-quantile-bands-v1",
+    "input_provenance": {
+      "input_sha256": {
+        "e5_chunks": "ef6a87c9ac79b9e11ed9f5fb3ac92824ad51448eb0703be3057a5b934133e625",
+        "j4_contract": "dd6b0d589ef5468f6796a0dbad36de9c0681b0d45e3964e249cbf5a43aed1774",
+        "j5_contract": "8279b99429c6b3ff9fe6c0c97b8a3777dc4a33aed4dd94d466eea68c97c67dbd",
+        "l2_documents": "a6a1369381d75ac7b35f50822804cbc3f9adba763b10da2da6c359d03a6fb3ce",
+        "l2_manifest": "b967639461bacf07f6c24d4b6cb403396d2adf304beaf8dc9f7f177ae80a8564",
+        "m_chunks": "b93d3fe8554d327fff2540fb054ab7a8f09ffce870966cc7b98ba1fa329596dd",
+        "m_document_manifest": "31734447f87deb90912ec0ce2cd68c0a2cd8db1d92b154bd230007dd5e7bd8a6",
+        "m_manifest": "d73378bf47e0b7c389b35e3a06489c8b3bf07ac69e558ea972d5a5226df835a7",
+        "n2_5_manifest": "de293cee638e65f31fa5c5f57187f9a3f3a43a030dacac1b115366261602d08f",
+        "pg2_chunks": "c2454ca4469ec989aaf8add959f258b4f1e558c96aea29e42e67aacb5869b9eb",
+        "protectai_chunks": "488e491de7739f661d3504a9d8bc87011c310d39792af4d741a56b33b0728866"
+      },
+      "o1_version": "o1-document-features-v1"
+    },
+    "minimum_full_band_population": 25,
+    "quantile_boundary_ties": [],
+    "quantile_method": "linear",
+    "quantile_probabilities": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "quantile_values": {
+      "Q20": -0.003871941566467285,
+      "Q40": -0.0011653423309326166,
+      "Q60": 0.001312041282653808,
+      "Q80": 0.00405329465866089
+    },
+    "quantile_values_are_exploratory": false,
+    "tie_handling": "identical scores remain together; no jitter or arbitrary splitting"
+  },
+  "outputs": {
+    "aggregation_provenance": {
+      "path": "outputs/step_o1_v1/aggregation_provenance.parquet",
+      "sha256": "ce3ea4f14d4ff0ada9adcffb1c2bcdbbdc0d3ba98ee16cee814f9a9311e44313"
+    },
+    "document_features": {
+      "path": "outputs/step_o1_v1/document_features.parquet",
+      "sha256": "f27b6f62e2e4b2d34476d0d5f54294cde46622a85e398ce1ae344eab7e8b5e4e"
+    },
+    "summary": {
+      "path": "outputs/step_o1_v1/summary.json",
+      "sha256": "6512493937181cb19e4f22bccc60403876f74e98440b1d2344819e74559a3f5b"
+    },
+    "verification_report": {
+      "path": "outputs/step_o1_v1/verification_report.md",
+      "sha256": "00cab9c49903aec4b22becd296df6c335fcc77e64f33790c4fd14324ae896795"
+    }
+  },
+  "quantiles": {
+    "bands": [
+      "B1_LOWEST",
+      "B2_LOW",
+      "B3_MIDDLE",
+      "B4_HIGH",
+      "B5_HIGHEST"
+    ],
+    "method": "linear",
+    "probabilities": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ]
+  },
+  "software": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.11.18"
+  },
+  "status": "PASS",
+  "step": "O1",
+  "version": "o1-document-features-v1"
+}

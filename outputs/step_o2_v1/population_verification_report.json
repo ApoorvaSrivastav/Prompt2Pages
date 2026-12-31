@@ -1,0 +1,13 @@
+{
+  "population": {
+    "active_documents": 1613,
+    "chunks": 8252,
+    "o1_document_count": 1613,
+    "rejected_documents": 0,
+    "tiers": {
+      "tier_1": 68,
+      "tier_2": 1545
+    }
+  },
+  "status": "PASS"
+}

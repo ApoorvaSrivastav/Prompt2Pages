@@ -1,0 +1,483 @@
+{
+  "batch_count": 50,
+  "batch_reports": [
+    {
+      "batch_id": "batch-00001",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00002",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00003",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00004",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00005",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00006",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00007",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00008",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00009",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00010",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00011",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00012",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00013",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00014",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00015",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00016",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00017",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00018",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00019",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00020",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00021",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00022",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00023",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00024",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00025",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00026",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00027",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00028",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00029",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00030",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00031",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00032",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00033",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00034",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00035",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00036",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00037",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00038",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00039",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00040",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00041",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00042",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00043",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00044",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00045",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00046",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00047",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00048",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00049",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    },
+    {
+      "batch_id": "batch-00050",
+      "expected_rows": 1000,
+      "missing_columns": [],
+      "parquet_rows": 1000,
+      "raw_rows": 1000,
+      "unexpected_columns": []
+    }
+  ],
+  "combined": {
+    "batch_total_matches": true,
+    "expected_rows": 50000,
+    "parquet_rows": 50000,
+    "raw_order_matches_batches": true,
+    "raw_rows": 50000,
+    "schema": {
+      "batch_id": "large_string",
+      "dataset_config": "large_string",
+      "dataset_revision": "large_string",
+      "date": "large_string",
+      "document_id": "large_string",
+      "dump": "large_string",
+      "file_path": "large_string",
+      "ingestion_run_id": "large_string",
+      "language": "large_string",
+      "language_score": "double",
+      "metadata": "large_string",
+      "source": "large_string",
+      "source_document_id": "large_string",
+      "source_token_count": "int64",
+      "text": "large_string",
+      "text_hash": "large_string",
+      "url": "large_string"
+    },
+    "schema_matches_batch": true
+  },
+  "content_hash": {
+    "exact_matches": 50000,
+    "mismatches": 0,
+    "missing_stored_hashes": 0,
+    "recomputed": 50000
+  },
+  "duplicate_document_ids": [],
+  "duplicate_text_hashes": [],
+  "environment": {
+    "pyarrow": "26.0.1",
+    "python": "3.11"
+  },
+  "expected_columns": [
+    "batch_id",
+    "dataset_config",
+    "dataset_revision",
+    "date",
+    "document_id",
+    "dump",
+    "file_path",
+    "ingestion_run_id",
+    "language",
+    "language_score",
+    "metadata",
+    "source",
+    "source_document_id",
+    "source_token_count",
+    "text",
+    "text_hash",
+    "url"
+  ],
+  "extra_records": [],
+  "field_discrepancies": [],
+  "manifest_checks": {
+    "batch_manifest_mismatches": [],
+    "hash_mismatches": [],
+    "missing": [],
+    "size_mismatches": []
+  },
+  "manifest_sha256": "a1067b3bd5e1d35c7e225df6bc9e3b725f151d72f3f5217bc94a8469be0ac59a",
+  "missing_records": [],
+  "null_counts_required_fields": {},
+  "raw_to_parquet": {
+    "extra_records": 0,
+    "missing_records": 0,
+    "parquet_rows": 50000,
+    "raw_rows": 50000
+  },
+  "reconciliation_manifest_sha256": "01aec8a94b17595317817efd1a396b2a6185505445cd616fe2e0093fbb11c0ca",
+  "schema_variants": [],
+  "status": "PASS"
+}

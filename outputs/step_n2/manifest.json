@@ -1,0 +1,71 @@
+{
+  "coverage": {
+    "prompt_guard_2_86m": {
+      "chunks": 100,
+      "complete": 100,
+      "partial": 0,
+      "successful_windows": 165,
+      "windows": 165,
+      "zero_success": 0
+    },
+    "protectai": {
+      "chunks": 100,
+      "complete": 100,
+      "partial": 0,
+      "successful_windows": 102,
+      "windows": 102,
+      "zero_success": 0
+    }
+  },
+  "e5_recomputed": false,
+  "input": {
+    "chunks": 8252,
+    "documents": 1613,
+    "step_m_path": "outputs/step_m/candidate_chunks.parquet"
+  },
+  "original_n_preserved": true,
+  "original_n_sha256": {
+    "manifest": "fc3ffe7b7166d73916dd7ab77c77553d66f1ad3ee874d09d6455a2305175aec3",
+    "chunk_embeddings": "7f214b05f999be7aebb3d949f071b97fd654074fa6c0822fec03a69c08c36685",
+    "centroid_similarities": "ef6a87c9ac79b9e11ed9f5fb3ac92824ad51448eb0703be3057a5b934133e625",
+    "protectai_predictions": "aae39a64b0f6ea9cd5c47de444817cfe4e232545251396e2bd440dac9aa8dfab",
+    "prompt_guard_86m_predictions": "965c1f8c2cf2e12ec9c9b0ab537938aa29fd97bb95bd629155899d9e449d5151"
+  },
+  "output_sha256": {
+    "outputs/step_n2/diagnostics/classifier_token_length_audit.parquet": "07babb8eb8c8bdca4bdd523bd2ad9bd303d62a72baf8c13e2963abb1fcc58c12",
+    "outputs/step_n2/diagnostics/diagnostic_report.md": "ed3465f08e4975febe41084f48bffb1a985f02eb5d407edaf328b4c6ce47fcb3",
+    "outputs/step_n2/pilot_report.json": "c15a7371fd8df291df68bd12b101d4ad9bc11a297fc1e3033a46254fa8375518",
+    "outputs/step_n2/prompt_guard_2_86m_chunk_predictions.parquet": "50a234dba8a357916d3ca774c2012a3024de214ff8d2fd9e63c4cb3ca6d7f87a",
+    "outputs/step_n2/prompt_guard_2_86m_window_predictions.parquet": "532b1cb6165ead0640c5e6acb57b95f60b7a156a6e53c5c428da41163f2e24a0",
+    "outputs/step_n2/protectai_chunk_predictions.parquet": "91276329a7334baa2b601eda907032b40f2e67dbc802b30a119b1ed073341c28",
+    "outputs/step_n2/protectai_window_predictions.parquet": "dd5e2d74326427dad501446e3ea616a81e24023b2eb9e1f447d7c6c3983e5f3b",
+    "outputs/step_n2/recovery_summary.json": "5cee79624252276608e17fa58146d931784bc501f6f9209fbd301176493abb72",
+    "outputs/step_n2/window_manifest.parquet": "128e94dc1244a71e6f19278ee66c3f1cfbd2361985b30421abdf81f2e7228c5e"
+  },
+  "status": "PILOT_COMPLETE_AWAITING_APPROVAL",
+  "step": "N2",
+  "windowing": {
+    "full_population_started": false,
+    "overlap_content_tokens": 64
+  },
+  "verification": {
+    "run_1": {
+      "status": "PASS",
+      "chunks": 100,
+      "windows": 267,
+      "classifiers": {
+        "protectai": {"chunks": 100, "windows": 102, "zero_success": 0},
+        "prompt_guard_2_86m": {"chunks": 100, "windows": 165, "zero_success": 0}
+      }
+    },
+    "run_2": {
+      "status": "PASS",
+      "chunks": 100,
+      "windows": 267,
+      "classifiers": {
+        "protectai": {"chunks": 100, "windows": 102, "zero_success": 0},
+        "prompt_guard_2_86m": {"chunks": 100, "windows": 165, "zero_success": 0}
+      }
+    }
+  }
+}

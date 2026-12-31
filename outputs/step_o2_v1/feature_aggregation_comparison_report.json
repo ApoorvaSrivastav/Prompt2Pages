@@ -1,0 +1,68 @@
+{
+  "features": {
+    "centroid_margin": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    },
+    "lex_hits": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": "exact"
+    },
+    "lex_score": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": "exact"
+    },
+    "pg2_max": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    },
+    "protectai_max": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    },
+    "rel_max": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    },
+    "unrel_max": {
+      "calculated_values": 1613,
+      "expected_records": 1613,
+      "matches": 1613,
+      "maximum_absolute_difference": 0.0,
+      "mismatches": 0,
+      "missingness_differences": 0,
+      "tolerance": 1e-07
+    }
+  },
+  "status": "PASS"
+}

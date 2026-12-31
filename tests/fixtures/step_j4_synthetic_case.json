@@ -1,0 +1,15 @@
+{
+  "case": "j4-synthetic-v1",
+  "documents": [
+    {"doc_id": "doc-a", "j1_status": "success", "stage1_pass": true},
+    {"doc_id": "doc-b", "j1_status": "failed", "stage1_pass": null}
+  ],
+  "expected": {
+    "output_documents": 2,
+    "eligible_documents": 1,
+    "doc_a_embedding_status": "success",
+    "doc_a_protectai_status": "partial_success",
+    "doc_b_status": "not_eligible"
+  },
+  "purpose": "Synthetic fixture identity for J4 contract and freeze evidence; not population data."
+}

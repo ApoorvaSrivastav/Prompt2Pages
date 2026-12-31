@@ -1,0 +1,7 @@
+{
+  "case": "j5-synthetic-v1",
+  "purpose": "Synthetic J5 quantile and exclusion fixture; not FineWeb population data.",
+  "eligible_margins": [0.0, 1.0, 2.0, 3.0],
+  "excluded_reasons": ["missing_centroid_margin", "invalid_centroid_margin", "embedding_failed"],
+  "contract": "j5-centroid-margin-quantile-bands-v1"
+}

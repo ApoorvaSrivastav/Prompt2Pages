@@ -1,0 +1,36 @@
+{
+  "deterministic": true,
+  "feature_mismatches": {
+    "centroid_margin": 0,
+    "lex_hits": 0,
+    "lex_score": 0,
+    "pg2_max": 0,
+    "protectai_max": 0,
+    "rel_max": 0,
+    "unrel_max": 0
+  },
+  "independently_verified": {
+    "active_documents": 1613,
+    "chunks": 8252,
+    "o1_document_count": 1613,
+    "rejected_documents": 0,
+    "tiers": {
+      "tier_1": 68,
+      "tier_2": 1545
+    }
+  },
+  "j5_band_counts": {
+    "B1_LOWEST": 323,
+    "B2_LOW": 322,
+    "B3_MIDDLE": 323,
+    "B4_HIGH": 322,
+    "B5_HIGHEST": 323
+  },
+  "j5_boundary_differences": {
+    "Q20": 0.0,
+    "Q40": 0.0,
+    "Q60": 0.0,
+    "Q80": 0.0
+  },
+  "status": "PASS"
+}

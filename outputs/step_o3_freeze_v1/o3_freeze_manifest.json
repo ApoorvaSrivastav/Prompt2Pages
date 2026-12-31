@@ -1,0 +1,72 @@
+{
+  "authoritative_output": {
+    "path": "outputs/step_o1_v1/document_features.parquet",
+    "sha256": "f27b6f62e2e4b2d34476d0d5f54294cde46622a85e398ce1ae344eab7e8b5e4e"
+  },
+  "contracts": {
+    "j4": "j4-document-aggregation-v1",
+    "j5": "j5-centroid-margin-quantile-bands-v1"
+  },
+  "counts": {
+    "chunks": 8252,
+    "documents": 1613,
+    "tier_1": 68,
+    "tier_2": 1545
+  },
+  "freeze_artifacts": {
+    "o3_evidence_reconciliation.json": "outputs/step_o3_freeze_v1/o3_evidence_reconciliation.json",
+    "o3_final_audit_report.md": "outputs/step_o3_freeze_v1/o3_final_audit_report.md",
+    "o3_freeze_manifest.json": "outputs/step_o3_freeze_v1/o3_freeze_manifest.json",
+    "o3_integrity_report.json": "outputs/step_o3_freeze_v1/o3_integrity_report.json",
+    "o3_schema_contract.json": "outputs/step_o3_freeze_v1/o3_schema_contract.json",
+    "o3_summary.json": "outputs/step_o3_freeze_v1/o3_summary.json"
+  },
+  "freeze_timestamp": "2026-12-31T16:55:20.207420+00:00",
+  "inputs": {
+    "configs/step_j3_classifier_inference.yaml": "845b149a060d6c05bee4043fc6dfd9eb0f607fc7103b820c3d745149ded257f5",
+    "data/manifests/fineweb-eval-50k-a3-20261222T165502Z-reconciliation.json": "01aec8a94b17595317817efd1a396b2a6185505445cd616fe2e0093fbb11c0ca",
+    "data/manifests/fineweb-eval-50k-a3-20261222T165502Z.json": "a1067b3bd5e1d35c7e225df6bc9e3b725f151d72f3f5217bc94a8469be0ac59a",
+    "data/manifests/step_j1_lexical_filter_contract.md": "456a73eed50fe28d917a2755dae02f5cdc00e5890f4ac034635a65244308464d",
+    "data/manifests/step_j4_manifest_v1.json": "d9f3f10d7718ff72b9198afa74a05d07fd2971e8501f0f7f83a6cb138467bd4e",
+    "data/manifests/step_j5_manifest_v1.json": "2aaa768aa952cb5149deaddcca399b65e660a90a34c71e3c18ddb221eaf70ffc",
+    "data/manifests/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z.json": "64a3e4189fc3dce2850762e0d4cfa472f40ae6b0f080b4dd6ec8352dd13bcc61",
+    "data/processed/fineweb-seed-5k-a2-fineweb-seed-5k-20261222T121509Z/documents.parquet": "e151bfb143997877b2b3dfbe2606a8837a9ec6b6844635b77322279565dacc82",
+    "data/processed/fineweb-eval-50k-a3-20261222T165502Z/documents.parquet": "c17a979b0d8e758727675ba48d2b7e98976d5f28c7cd26007a43ca4d308433c9",
+    "data/processed/step_k2_population_freeze_v1_20261231/population.parquet": "8bf9bd6aada45d254e2bcba4515f8a172c906bd09de80c738d7e8997f90cf1e5",
+    "data/processed/step_k2_population_freeze_v1_20261231/split_manifest.json": "a8c1a6aea72abc6ea43fbb395780a1e98f875bbb10f578c981e9b4fcd7a81278",
+    "docs/step_j2_embeddings_contract.md": "336ed20e95d84a57dbd477309e038b4354a867b5f896fd6d2309b1a88dd45ade",
+    "docs/step_j3_classifier_inference_spec.md": "8da32c0cc0dea7fccb79981fb69525fc61e41dd3f4181fdd1a84ed645b2aa6fc",
+    "docs/step_j4_document_aggregation_contract.md": "dd6b0d589ef5468f6796a0dbad36de9c0681b0d45e3964e249cbf5a43aed1774",
+    "docs/step_j4_output_schema.md": "a92ebd22424327c66b0789cceff70b590a688780db1da1ae3744be06f7432222",
+    "docs/step_j5_centroid_margin_quantile_bands_contract.md": "8279b99429c6b3ff9fe6c0c97b8a3777dc4a33aed4dd94d466eea68c97c67dbd",
+    "docs/step_j5_output_schema.md": "e02110f7d4cf2a332bfd6866eb7475d7fa189eba5a2cb55667f1dc4e949be7f1",
+    "docs/step_j4_document_aggregation_contract.md": "dd6b0d589ef5468f6796a0dbad36de9c0681b0d45e3964e249cbf5a43aed1774",
+    "docs/step_j5_centroid_margin_quantile_bands_contract.md": "8279b99429c6b3ff9fe6c0c97b8a3777dc4a33aed4dd94d466eea68c97c67dbd",
+    "outputs/step_l2/active_candidates.parquet": "a6a1369381d75ac7b35f50822804cbc3f9adba763b10da2da6c359d03a6fb3ce",
+    "outputs/step_l2/manifest.json": "b967639461bacf07f6c24d4b6cb403396d2adf304beaf8dc9f7f177ae80a8564",
+    "outputs/step_m/candidate_chunks.parquet": "b93d3fe8554d327fff2540fb054ab7a8f09ffce870966cc7b98ba1fa329596dd",
+    "outputs/step_m/document_chunk_manifest.parquet": "31734447f87deb90912ec0ce2cd68c0a2cd8db1d92b154bd230007dd5e7bd8a6",
+    "outputs/step_m/manifest.json": "d73378bf47e0b7c389b35e3a06489c8b3bf07ac69e558ea972d5a5226df835a7",
+    "outputs/step_n/centroid_similarities.parquet": "ef6a87c9ac79b9e11ed9f5fb3ac92824ad51448eb0703be3057a5b934133e625",
+    "outputs/step_n2_5_freeze_v1/n2_5_manifest.json": "de293cee638e65f31fa5c5f57187f9a3f3a43a030dacac1b115366261602d08f",
+    "outputs/step_n2_full_v1/prompt_guard_2_86m_chunk_predictions.parquet": "c2454ca4469ec989aaf8add959f258b4f1e558c96aea29e42e67aacb5869b9eb",
+    "outputs/step_n2_full_v1/protectai_chunk_predictions.parquet": "488e491de7739f661d3504a9d8bc87011c310d39792af4d741a56b33b0728866",
+    "outputs/step_o1_v1/document_features.parquet": "f27b6f62e2e4b2d34476d0d5f54294cde46622a85e398ce1ae344eab7e8b5e4e",
+    "outputs/step_o1_v1/manifest.json": "6b21cbe5f3915bd36af423f3f28f7fbb85c6a8c59a1a1c269c9a1f65abb69671"
+  },
+  "o1_manifest": {
+    "path": "outputs/step_o1_v1/manifest.json",
+    "sha256": "6b21cbe5f3915bd36af423f3f28f7fbb85c6a8c59a1a1c269c9a1f65abb69671"
+  },
+  "o2_manifest": {
+    "path": "outputs/step_o2_v1/o2_manifest.json",
+    "sha256": "ee5be405d64309d19acd4ea767a9de3be0418cdfde1c21ad2f2458a1662a3487"
+  },
+  "software": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.11.18"
+  },
+  "status": "PASS",
+  "step": "O3",
+  "version": "o3-document-features-freeze-v1"
+}

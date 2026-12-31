@@ -1,0 +1,43 @@
+{
+  "j5": {
+    "assignment_population": 1613,
+    "band_counts": {
+      "B1_LOWEST": 323,
+      "B2_LOW": 322,
+      "B3_MIDDLE": 323,
+      "B4_HIGH": 322,
+      "B5_HIGHEST": 323
+    },
+    "band_matches": 1613,
+    "band_mismatches": 0,
+    "boundaries": {
+      "centroid_margin": [
+        -0.003871941566467285,
+        -0.0011653423309326166,
+        0.001312041282653808,
+        0.00405329465866089
+      ]
+    },
+    "boundary_differences": {
+      "Q20": 0.0,
+      "Q40": 0.0,
+      "Q60": 0.0,
+      "Q80": 0.0
+    },
+    "expected_band_counts": {
+      "B1_LOWEST": 323,
+      "B2_LOW": 322,
+      "B3_MIDDLE": 323,
+      "B4_HIGH": 322,
+      "B5_HIGHEST": 323
+    },
+    "method": "numpy linear quantiles over valid centroid_margin rows; inclusive upper boundaries; ties remain together",
+    "o1_boundaries": {
+      "Q20": -0.003871941566467285,
+      "Q40": -0.0011653423309326166,
+      "Q60": 0.001312041282653808,
+      "Q80": 0.00405329465866089
+    }
+  },
+  "status": "PASS"
+}

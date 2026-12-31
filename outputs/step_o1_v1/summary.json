@@ -1,0 +1,76 @@
+{
+  "chunk_count": 8252,
+  "coverage": {
+    "embedding": {
+      "maximum": 1.0,
+      "mean": 1.0,
+      "minimum": 1.0
+    },
+    "pg2": {
+      "maximum": 1.0,
+      "mean": 1.0,
+      "minimum": 1.0
+    },
+    "protectai": {
+      "maximum": 1.0,
+      "mean": 1.0,
+      "minimum": 1.0
+    }
+  },
+  "documents": 1613,
+  "feature_availability": {
+    "centroid_margin": 1613,
+    "pg2_max": 1613,
+    "protectai_max": 1613,
+    "rel_max": 1613,
+    "unrel_max": 1613
+  },
+  "j4_reconciliation": {
+    "duplicate_chunk_keys": 0,
+    "duplicate_document_keys": 0,
+    "eligible_documents": 1613,
+    "failed_j1_records": 0,
+    "j1_unique_documents": 1613,
+    "j2_documents_missing_from_j1": [],
+    "j2_unique_chunks": 8252,
+    "j3_documents_missing_from_j1": [],
+    "j3_unique_classifier_rows": 16504,
+    "output_documents": 1613,
+    "partial_success_documents": 0
+  },
+  "j5_band_counts": {
+    "B1_LOWEST": 323,
+    "B2_LOW": 322,
+    "B3_MIDDLE": 323,
+    "B4_HIGH": 322,
+    "B5_HIGHEST": 323
+  },
+  "j5_reconciliation": {
+    "duplicate_document_ids": 0,
+    "eligible_documents": 1613,
+    "empty_bands": [],
+    "excluded_documents": 0,
+    "failed_embedding_aggregations": 0,
+    "input_documents": 1613,
+    "invalid_centroid_margins": 0,
+    "minimum_full_band_population": 25,
+    "missing_centroid_margins": 0,
+    "not_eligible": 0,
+    "output_documents": 1613,
+    "quantile_boundary_ties": 0,
+    "status": "PASS"
+  },
+  "missingness": {
+    "centroid_margin": 0,
+    "pg2_max": 0,
+    "protectai_max": 0,
+    "rel_max": 0,
+    "unrel_max": 0
+  },
+  "step": "O1",
+  "tiers": {
+    "tier_1": 68,
+    "tier_2": 1545
+  },
+  "version": "o1-document-features-v1"
+}

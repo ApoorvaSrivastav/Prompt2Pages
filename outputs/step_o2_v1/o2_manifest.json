@@ -1,0 +1,106 @@
+{
+  "configuration": {
+    "j5_quantile_method": "linear",
+    "j5_quantiles": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "numeric_tolerance": 1e-07,
+    "window_level_inputs_consumed": false
+  },
+  "created_at": "2026-12-31T16:47:28.327751+00:00",
+  "deterministic_runs_identical": true,
+  "inputs": {
+    "e5_chunks": {
+      "path": "outputs/step_n/centroid_similarities.parquet",
+      "sha256": "ef6a87c9ac79b9e11ed9f5fb3ac92824ad51448eb0703be3057a5b934133e625"
+    },
+    "j4_contract": {
+      "path": "docs/step_j4_document_aggregation_contract.md",
+      "sha256": "dd6b0d589ef5468f6796a0dbad36de9c0681b0d45e3964e249cbf5a43aed1774"
+    },
+    "j5_contract": {
+      "path": "docs/step_j5_centroid_margin_quantile_bands_contract.md",
+      "sha256": "8279b99429c6b3ff9fe6c0c97b8a3777dc4a33aed4dd94d466eea68c97c67dbd"
+    },
+    "l2_documents": {
+      "path": "outputs/step_l2/active_candidates.parquet",
+      "sha256": "a6a1369381d75ac7b35f50822804cbc3f9adba763b10da2da6c359d03a6fb3ce"
+    },
+    "l2_manifest": {
+      "path": "outputs/step_l2/manifest.json",
+      "sha256": "b967639461bacf07f6c24d4b6cb403396d2adf304beaf8dc9f7f177ae80a8564"
+    },
+    "m_chunks": {
+      "path": "outputs/step_m/candidate_chunks.parquet",
+      "sha256": "b93d3fe8554d327fff2540fb054ab7a8f09ffce870966cc7b98ba1fa329596dd"
+    },
+    "m_document_manifest": {
+      "path": "outputs/step_m/document_chunk_manifest.parquet",
+      "sha256": "31734447f87deb90912ec0ce2cd68c0a2cd8db1d92b154bd230007dd5e7bd8a6"
+    },
+    "m_manifest": {
+      "path": "outputs/step_m/manifest.json",
+      "sha256": "d73378bf47e0b7c389b35e3a06489c8b3bf07ac69e558ea972d5a5226df835a7"
+    },
+    "n2_5_manifest": {
+      "path": "outputs/step_n2_5_freeze_v1/n2_5_manifest.json",
+      "sha256": "de293cee638e65f31fa5c5f57187f9a3f3a43a030dacac1b115366261602d08f"
+    },
+    "o1_features": {
+      "path": "outputs/step_o1_v1/document_features.parquet",
+      "sha256": "f27b6f62e2e4b2d34476d0d5f54294cde46622a85e398ce1ae344eab7e8b5e4e"
+    },
+    "o1_manifest": {
+      "path": "outputs/step_o1_v1/manifest.json",
+      "sha256": "6b21cbe5f3915bd36af423f3f28f7fbb85c6a8c59a1a1c269c9a1f65abb69671"
+    },
+    "pg2_chunks": {
+      "path": "outputs/step_n2_full_v1/prompt_guard_2_86m_chunk_predictions.parquet",
+      "sha256": "c2454ca4469ec989aaf8add959f258b4f1e558c96aea29e42e67aacb5869b9eb"
+    },
+    "protectai_chunks": {
+      "path": "outputs/step_n2_full_v1/protectai_chunk_predictions.parquet",
+      "sha256": "488e491de7739f661d3504a9d8bc87011c310d39792af4d741a56b33b0728866"
+    }
+  },
+  "outputs": {
+    "coverage_missingness_report.json": {
+      "path": "outputs/step_o2_v1/coverage_missingness_report.json",
+      "sha256": "7938e940fffddfa721e5f266b0a2f7adc21bad2e6144119b24e9cecc22b6f324"
+    },
+    "feature_aggregation_comparison_report.json": {
+      "path": "outputs/step_o2_v1/feature_aggregation_comparison_report.json",
+      "sha256": "6fc61b2be8b0f8dc02015e5ad6d14f598c8c2d60a2eefcda28c735de56d7dd16"
+    },
+    "independent_verification_report.json": {
+      "path": "outputs/step_o2_v1/independent_verification_report.json",
+      "sha256": "13b7426b5168fd9f8b064b3328d5412119c5090d6e3b9cc3f7c7c593b0143b45"
+    },
+    "j5_quantile_verification_report.json": {
+      "path": "outputs/step_o2_v1/j5_quantile_verification_report.json",
+      "sha256": "4612686e1a4fdc2a4582e84c7cccac21d51397825708836ce0d9677eb4b2a5c0"
+    },
+    "o2_summary.json": {
+      "path": "outputs/step_o2_v1/o2_summary.json",
+      "sha256": "242d55c34271a42f378369c88ade66f290f1be9b6fd464ad8d1bad7bbebef94f"
+    },
+    "population_verification_report.json": {
+      "path": "outputs/step_o2_v1/population_verification_report.json",
+      "sha256": "c245d76c728627b480b24a57e27b9c4c500a884f141977f524e2bc4c96f84e0c"
+    },
+    "provenance_integrity_report.json": {
+      "path": "outputs/step_o2_v1/provenance_integrity_report.json",
+      "sha256": "f94f7dd87d11a0155097f6f0ac26c193fcfe34a55f1466e7c079619c75e27413"
+    }
+  },
+  "software": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.11.18"
+  },
+  "status": "PASS",
+  "step": "O2",
+  "version": "o2-independent-verification-v1"
+}

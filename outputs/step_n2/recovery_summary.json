@@ -1,0 +1,33 @@
+{
+  "aggregation_methods": [
+    "max",
+    "mean"
+  ],
+  "coverage": {
+    "prompt_guard_2_86m": {
+      "chunks": 100,
+      "complete": 100,
+      "partial": 0,
+      "successful_windows": 165,
+      "windows": 165,
+      "zero_success": 0
+    },
+    "protectai": {
+      "chunks": 100,
+      "complete": 100,
+      "partial": 0,
+      "successful_windows": 102,
+      "windows": 102,
+      "zero_success": 0
+    }
+  },
+  "created_at": "2026-12-31T14:47:33.246890+00:00",
+  "device": "cpu",
+  "full_population_recovery_started": false,
+  "input_chunks": 8252,
+  "pilot_chunks": 100,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "prompt_guard_2_22m_used": false,
+  "verification_runs_identical": true,
+  "status": "PILOT_COMPLETE_AWAITING_APPROVAL"
+}
